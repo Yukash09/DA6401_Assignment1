@@ -17,10 +17,23 @@ def parse_arguments():
     - num_neurons: Number of neurons in hidden layers
     - activation: Activation function ('relu', 'sigmoid', 'tanh')
     """
+
     parser = argparse.ArgumentParser(description='Run inference on test set')
-    
+
+    parser.add_argument("-m" , "--model_path" , type = str , help = "Path to save model. Saves in the current directory by default." , default = "./")
+
+    parser.add_argument("-d" , "--dataset" , type = str , help = "Sets the dataset. Uses mnist by default." , choices = ["mnist" , "fashion_mnist"] , default = "mnist")
+    parser.add_argument("-b" , "--batch_size" , type = int , help = "Mini-batch size." , default = 1) # should be non-negative
+    parser.add_argument("-nhl" , "--num_layers" , type = int , help = "Number of hidden layers in the ANN. Default number of hidden layers is 2." , default = 2) # should be non-negative
+    parser.add_argument("-sz" , "--hidden_size", nargs = '+' , help = "Number of neurons in each hidden layer (list of values)." , default = [16 , 16]) # should be non-negative , should match the number of hidden layers. 
+    parser.add_argument("-a" , "--activation" , help = "Activation function for each hidden layer." , nargs = '+' , choices = ["sigmoid" , "tanh" , "relu"]) # should match the number of hidden layers.
     return parser.parse_args()
 
+def parse_args_error(args):
+    """
+    Error handling for parsing arguments. 
+    """
+    pass
 
 def load_model(model_path):
     """
@@ -49,5 +62,5 @@ def main():
     print("Evaluation complete!")
 
 
-if __name__ == '__main__':
-    main()
+# if __name__ == '__main__':
+main()
