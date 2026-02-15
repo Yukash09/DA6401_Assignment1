@@ -57,10 +57,10 @@ def main():
     
     (X_train , y_train) , (X_test , y_test)= utils.data_loader.load_data(args.dataset) 
 
-    X_train = [[1 , 2 , 3] , [1 , 4 , 4] , [1 , 0 , 0]]
-    y_train = [[0 , 0 , 1] , 
-               [0 , 1 , 0] , 
-               [1 , 0 , 0]]
+    # X_train = [[1 , 2 , 3] , [1 , 4 , 4] , [1 , 0 , 0]]
+    # y_train = [[0 , 0 , 1] , 
+    #            [0 , 1 , 0] , 
+    #            [1 , 0 , 0]]
     
 
     # print(X_train[0]) 

@@ -54,7 +54,7 @@ class NeuralNetwork:
             Output logits
         """
 
-        hprev = X 
+        hprev = (X) 
         count = 0 
 
         print("Input layer:")
