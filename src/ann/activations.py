@@ -2,3 +2,59 @@
 Activation Functions and Their Derivatives
 Implements: ReLU, Sigmoid, Tanh, Softmax
 """
+import numpy as np
+
+def get_fn(fn_name):
+    if fn_name == "relu":
+        return ReLu() 
+    elif fn_name == "sigmoid":
+        return sigmoid()
+    elif fn_name == "tanh":
+        return tanh()
+    elif fn_name == "softmax":
+        return softmax()
+    else:
+        raise ValueError("Unknown Activation function provided") #by default it should go to sigmoid, but idk how it works, need to fix
+
+class ReLu:
+    def evaluate(self , x):
+        self.x = x 
+        result = 0 if x < 0 else x
+        return result
+    
+    def derivative(self , x):
+        pass
+
+class sigmoid:
+    def evaluate(self , x):
+        self.x = x 
+        result = 1 / (1 + np.exp(-x))
+        return result
+    
+    def derivative(self , x):
+        result = self.evaluate(x) * (1 - self.evaluate(x))
+        return result
+
+class tanh:
+    def evaluate(self , x):
+        self.x = x 
+        result = np.tanh(x)
+        return result
+    
+    def derivative(self , x):
+        self.x = x 
+        result = 1 - self.evaluate(x)*self.evaluate(x) 
+        return result 
+    
+class softmax:
+    def evaluate(self , x):
+        self.x = x 
+        arr = np.exp(x) 
+        sum = np.sum(arr , axis=1 , keepdims=True)
+        result = np.exp(x)/sum
+        return result 
+    
+    def derivative(self , x):
+        pass
+
+

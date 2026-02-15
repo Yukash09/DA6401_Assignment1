@@ -4,6 +4,8 @@ Entry point for training neural networks with command-line arguments
 """
 
 import argparse
+import ann.neural_network
+import utils.data_loader
 
 def parse_arguments():
     """
@@ -25,7 +27,8 @@ def parse_arguments():
     """
     parser = argparse.ArgumentParser(description='Train a neural network')
 
-    parser.add_argument("-d" , "--dataset" , type = str , help = "Sets the dataset. Uses mnist by default." , choices = ["mnist" , "fashion_mnist"] , default = "mnist")
+    parser.add_argument("-d" , "--dataset" , type = str , help = "Sets the dataset. Uses mnist by default."
+                         , choices = ["mnist" , "fashion_mnist"] , default = "mnist")
     parser.add_argument("-e" , "--epochs" , type = int , help = "Number of training epochs." , default = 1) # should be non-negative
     parser.add_argument("-b" , "--batch_size" , type = int , help = "Mini-batch size." , default = 1) # should be non-negative
     parser.add_argument("-l" , "--loss" , type = str , help = "Loss function for the ANN. Uses cross_entropy by default." , choices = ["mse" , "cross_entropy"] , default = "cross_entropy")
@@ -51,6 +54,26 @@ def main():
     Main training function.
     """
     args = parse_arguments()
+    
+    (X_train , y_train) , (X_test , y_test)= utils.data_loader.load_data(args.dataset) 
+
+    X_train = [[1 , 2 , 3] , [1 , 4 , 4] , [1 , 0 , 0]]
+    y_train = [[0 , 0 , 1] , 
+               [0 , 1 , 0] , 
+               [1 , 0 , 0]]
+    
+
+    # print(X_train[0]) 
+    # print(y_train)
+    # print(X_test[0])
+    # print(y_test)
+
+    input_neurons = len(X_train[0]) 
+    output_neurons = len(y_train[0])
+    
+    model = ann.neural_network.NeuralNetwork(args , input_neurons , output_neurons) 
+
+    model.train(X_train , y_train[0] , epochs=1 , batch_size=1)
     
     print("Training complete!")
 
