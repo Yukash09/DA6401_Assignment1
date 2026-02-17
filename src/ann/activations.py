@@ -17,6 +17,7 @@ def get_fn(fn_name):
         raise ValueError("Unknown Activation function provided") #by default it should go to sigmoid, but idk how it works, need to fix
 
 class ReLu:
+    name = "ReLu"
     def evaluate(self , x):
         self.x = x 
         result = 0 if x < 0 else x
@@ -26,16 +27,18 @@ class ReLu:
         pass
 
 class sigmoid:
+    name = "sigmoid"
     def evaluate(self , x):
         self.x = x 
         result = 1 / (1 + np.exp(-x))
         return result
     
-    def derivative(self , x):
-        result = self.evaluate(x) * (1 - self.evaluate(x))
+    def derivative(self , post_x):
+        result = post_x * (1 - post_x)
         return result
 
 class tanh:
+    name = "tanh"
     def evaluate(self , x):
         self.x = x 
         result = np.tanh(x)
@@ -47,6 +50,7 @@ class tanh:
         return result 
     
 class softmax:
+    name = "softmax"
     def evaluate(self , x):
         self.x = x 
         arr = np.exp(x) 

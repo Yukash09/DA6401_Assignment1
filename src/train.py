@@ -6,6 +6,7 @@ Entry point for training neural networks with command-line arguments
 import argparse
 import ann.neural_network
 import utils.data_loader
+import numpy as np
 
 def parse_arguments():
     """
@@ -57,10 +58,11 @@ def main():
     
     (X_train , y_train) , (X_test , y_test)= utils.data_loader.load_data(args.dataset) 
 
-    # X_train = [[1 , 2 , 3] , [1 , 4 , 4] , [1 , 0 , 0]]
-    # y_train = [[0 , 0 , 1] , 
+    # X_train = np.array([[1 , 2 , 3] , [1 , 4 , 4] , [1 , 0 , 0] , [1 , 1, 2]])
+    # y_train = np.array([[0 , 0 , 1] , 
     #            [0 , 1 , 0] , 
-    #            [1 , 0 , 0]]
+    #            [1 , 0 , 0] , 
+    #            [0 , 1 , 0]])
     
 
     # print(X_train[0]) 
@@ -73,7 +75,7 @@ def main():
     
     model = ann.neural_network.NeuralNetwork(args , input_neurons , output_neurons) 
 
-    model.train(X_train , y_train[0] , epochs=1 , batch_size=1)
+    model.train(X_train , y_train , epochs=50 , batch_size=32)
     
     print("Training complete!")
 

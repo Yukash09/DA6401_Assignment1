@@ -5,6 +5,8 @@ Handles forward and backward propagation loops
 import numpy as np 
 import ann.neural_layer
 import ann.activations
+import ann.objective_functions
+import ann.optimizers
 
 class NeuralNetwork:
     """
@@ -18,28 +20,31 @@ class NeuralNetwork:
         Args:
             cli_args: Command-line arguments for configuring the network
         """
+        self.cli_fns = cli_args.activation
+        self.loss_fn = ann.objective_functions.get_fn(cli_args.loss)
+        self.output_activation = ann.activations.get_fn("softmax") 
+        self.w_init = cli_args.weight_init
+        self.num_layers = cli_args.hidden_size 
+        self.lr = cli_args.learning_rate 
+        self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr)
         self.layers = [] 
-        self.act_fns = cli_args.activation
-        initialization = cli_args.weight_init
+        self.act_fns = []
 
         prev_layer = input_neurons 
-        num_layers = cli_args.hidden_size 
-        count = 0 
+        count = 0
 
-
-        for siz in num_layers:
-            layer_act_fn = ann.activations.get_fn(self.act_fns[count])
-            new_layer = ann.neural_layer.Layer(initialization , int(siz) , prev_layer , layer_act_fn)
+        for siz in self.num_layers:
+            layer_act_fn = ann.activations.get_fn(self.cli_fns[count])
+            self.act_fns.append(layer_act_fn)
+            new_layer = ann.neural_layer.Layer(self.w_init , int(siz) , prev_layer , layer_act_fn)
             self.layers.append(new_layer)
-
-            prev_layer = int(siz) 
-
+            prev_layer = int(siz)
             # Debug:
             # print("Layer size:" , prev_layer , " ; Activation function:" , self.act_fns[count])
             # new_layer.print()
             count += 1
 
-        output_layer = ann.neural_layer.Layer(initialization , output_neurons , prev_layer , ann.activations.get_fn("softmax"))
+        output_layer = ann.neural_layer.Layer(self.w_init , output_neurons , prev_layer , ann.activations.get_fn("softmax"))
         self.layers.append(output_layer)   
 
     
@@ -54,24 +59,30 @@ class NeuralNetwork:
             Output logits
         """
 
-        hprev = (X) 
+        h_prev = (np.transpose(X)) 
         count = 0 
-
-        print("Input layer:")
-        print(hprev)
+        # print("Input layer:")
+        # print(hprev)
 
         for hidden_layer in self.layers:
-            hidden_layer.print()
-            post_activation = hidden_layer.forward(hprev) 
-            hidden_layer.print()
-            hprev = post_activation 
+            if count >= len(self.layers) - 1: # Stopping before hand for logits 
+                break
+            # hidden_layer.print()
+            # post_activation = hidden_layer.forward(hprev , False) 
+            # hidden_layer.print()
+            # hprev = post_activation 
+            hidden_layer.pre_activation(h_prev)
+            act_fn = self.act_fns[count]
+            hi = hidden_layer.post_activation(act_fn) 
+            h_prev = hi 
             count += 1 
-
             # print("Layer" , count)
             # print(hprev)
 
+        logits = np.transpose(self.layers[count].pre_activation(h_prev))
+        #  output = self.layer[count].forward(hprev , False)
         #  print(np.sum(hprev , axis=1 , keepdims=True))
-        return hprev
+        return logits
     
     def backward(self, y_true, y_pred):
         """
@@ -84,23 +95,120 @@ class NeuralNetwork:
         Returns:
             return grad_w, grad_b
         """
-        pass
+
+        batch_size = len(y_true)
+        # last_layer = self.layers[-1]
+        grad_ai = np.transpose(self.loss_fn.derivative(y_pred , y_true , batch_size))
+        self.grad_w = []
+        self.grad_b = []
+
+        count = len(self.layers) - 1 
+        while count > 0: 
+            grad_Wi , grad_bi = self.layers[count].backward(grad_ai , batch_size) 
+            self.grad_w.append(grad_Wi)
+            self.grad_b.append(grad_bi)
+            grad_hi = np.dot(np.transpose(self.layers[count].Wi) , grad_ai)
+            grad_ai = grad_hi * self.act_fns[count-1].derivative(self.layers[count-1].hi)
+            count -= 1 
+
+        grad_W0 , grad_b0 = self.layers[0].backward(grad_ai , batch_size)
+        self.grad_w.append(grad_W0)
+        self.grad_b.append(grad_b0)
+        self.grad_w.reverse()
+        self.grad_b.reverse()
+
+        # print("grad_w\n" , (self.grad_w))
+        # print("grad_b\n" , (self.grad_b))
+
+        return (self.grad_w) , (self.grad_b)
     
-    def update_weights(self):
+    def update_weights(self , grad_w , grad_b):
         """
         Update weights using the optimizer.
         """
-        pass
+        clipped_grad_w = [np.clip(dWi , -0.5 , 0.5) for dWi in grad_w]
+        clipped_grad_b = [np.clip(dbi , -0.5 , 0.5) for dbi in grad_b]
+
+        count = 0 
+        for layer in self.layers:
+            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count]) 
+            count += 1
     
     def train(self, X_train, y_train, epochs, batch_size):
         """
         Train the network for specified epochs.
         """
-        self.forward(X_train) 
-        pass
-    
+        X_total = X_train 
+        y_total = y_train 
+
+        # 80% for training and 20% for validation 
+        X_valid = X_total[:int(0.2 * X_total.shape[0])]
+        y_valid = y_total[:int(0.2 * y_total.shape[0])] 
+
+        X_train = X_total[int(0.2 * X_total.shape[0]):]
+        y_train = y_total[int(0.2 * y_total.shape[0]):] 
+
+        print(f"Training set size:{len(X_train)}")
+        print(f"Validation set size:{len(X_valid)}")
+
+        total_inputs =  X_train.shape[0]
+        total_batches = int(np.ceil(total_inputs / batch_size))
+
+        for epoch in range(epochs):
+            print(f"Epoch number: {epoch}")
+            loss_epoch = 0.0 
+            accuracy_epoch = 0 
+            shuffle_indices = np.arange(total_inputs)
+            np.random.shuffle(shuffle_indices)
+            X_train , y_train = X_train[shuffle_indices] , y_train[shuffle_indices]
+
+            for batch in range(total_batches):
+                start_index = batch * batch_size 
+                end_index = min((batch + 1) * batch_size , total_inputs)
+                act_batch_size = end_index - start_index 
+                # print(f"Batch number: {batch}")
+                # print(f"Batch size: {act_batch_size}")
+
+                X_batch = X_train[start_index : end_index]
+                y_batch = y_train[start_index : end_index]
+
+                logits = self.forward(X_batch) 
+                y_pred = (self.output_activation.evaluate(logits))
+                # print("Logits:" , logits , "y_pred" , y_pred)
+                # print("Predictions:" , self.prediction(y_pred))
+                # print("Ground truth" , y_batch)
+
+                loss = self.loss_fn.evaluate(y_batch, y_pred, act_batch_size)
+                accuracy = np.sum(self.prediction(y_pred) == np.argmax(y_batch , axis = 1))
+                # print(f"Batch Loss: {loss}")
+                # print(f"Batch correct predictions: {accuracy}")
+
+                grad_w , grad_b = self.backward(y_batch , y_pred)
+                self.update_weights(grad_w , grad_b)
+
+                loss_epoch += loss * act_batch_size
+                accuracy_epoch += accuracy 
+
+            loss_epoch = loss_epoch / total_inputs
+            total_accuracy = accuracy_epoch / total_inputs
+
+            print(f"Total_loss per epoch: {loss_epoch}")
+            print(f"Total_accuracy: {total_accuracy}")
+
+            validation_loss , validation_accuracy = self.evaluate(X_valid , y_valid) 
+
+            print(f"Validation Loss: {validation_loss}")
+            print(f"Validation accuracy: {validation_accuracy}")
+
     def evaluate(self, X, y):
         """
         Evaluate the network on given data.
         """
-        pass
+        logits = self.forward(X) 
+        y_pred = self.output_activation.evaluate(logits)
+        loss = self.loss_fn.evaluate(y , y_pred , len(y))
+        accuracy = np.mean(self.prediction(y_pred) == np.argmax(y , axis = 1))
+        return loss , accuracy 
+    
+    def prediction(self , y_pred):
+        return np.argmax(y_pred , axis = 1)
