@@ -23,13 +23,13 @@ class ReLu:
         result = 0 if x < 0 else x
         return result
     
-    def derivative(self , x):
-        pass
+    def derivative(self , post_x):
+        result = (post_x > 0).astype(float)
+        return result
 
 class sigmoid:
     name = "sigmoid"
     def evaluate(self , x):
-        self.x = x 
         result = 1 / (1 + np.exp(-x))
         return result
     
@@ -40,20 +40,18 @@ class sigmoid:
 class tanh:
     name = "tanh"
     def evaluate(self , x):
-        self.x = x 
         result = np.tanh(x)
         return result
     
-    def derivative(self , x):
-        self.x = x 
-        result = 1 - self.evaluate(x)*self.evaluate(x) 
+    def derivative(self , post_x):
+        result = 1 - post_x*post_x
         return result 
     
 class softmax:
     name = "softmax"
     def evaluate(self , x):
         self.x = x 
-        arr = np.exp(x) 
+        arr = np.exp(x - np.max(x, axis=1, keepdims=True)) 
         sum = np.sum(arr , axis=1 , keepdims=True)
         result = np.exp(x)/sum
         return result 

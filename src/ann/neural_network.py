@@ -178,7 +178,7 @@ class NeuralNetwork:
                 # print("Predictions:" , self.prediction(y_pred))
                 # print("Ground truth" , y_batch)
 
-                loss = self.loss_fn.evaluate(y_batch, y_pred, act_batch_size)
+                loss = self.loss_fn.evaluate(y_pred, y_batch, act_batch_size)
                 accuracy = np.sum(self.prediction(y_pred) == np.argmax(y_batch , axis = 1))
                 # print(f"Batch Loss: {loss}")
                 # print(f"Batch correct predictions: {accuracy}")
@@ -206,7 +206,7 @@ class NeuralNetwork:
         """
         logits = self.forward(X) 
         y_pred = self.output_activation.evaluate(logits)
-        loss = self.loss_fn.evaluate(y , y_pred , len(y))
+        loss = self.loss_fn.evaluate(y_pred , y , len(y))
         accuracy = np.mean(self.prediction(y_pred) == np.argmax(y , axis = 1))
         return loss , accuracy 
     

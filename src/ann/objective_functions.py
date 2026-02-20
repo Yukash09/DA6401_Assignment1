@@ -26,11 +26,10 @@ class cross_entropy:
     def evaluate(self , y_pred , y_ground , batch_size):
         epsilon = 1e-14
         y_pred_clipped = np.clip(y_pred , epsilon , 1 - epsilon)
-        cross_entropy_total = -np.sum(y_ground * np.log(y_pred_clipped) , axis=1)/batch_size
+        cross_entropy_total = -np.sum(y_ground * np.log(y_pred_clipped) , axis=1)
         result = np.mean(cross_entropy_total)
         return result 
 
-
     def derivative(self , y_pred , y_ground , batch_size):
-        result = (y_pred - y_ground)/batch_size
+        result = (y_pred - y_ground)
         return result 
