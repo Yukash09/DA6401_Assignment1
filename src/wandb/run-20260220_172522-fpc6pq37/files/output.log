@@ -1,0 +1,33 @@
+Training set size:48000
+Validation set size:12000
+Epoch number: 0
+Total_loss per epoch: 0.8890977959343423
+Total_accuracy: 0.13025
+Validation Loss: 0.0023176577692981836
+Validation accuracy: 0.19941666666666666
+Epoch number: 1
+Total_loss per epoch: 0.8512433543914787
+Total_accuracy: 0.2615
+Validation Loss: 0.0022222062187586436
+Validation accuracy: 0.31583333333333335
+Epoch number: 2
+Traceback (most recent call last):
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/train.py", line 88, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/train.py", line 81, in main
+    model.train(X_train , y_train , epochs=50 , batch_size=32)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/ann/neural_network.py", line 186, in train
+    grad_w , grad_b = self.backward(y_batch , y_pred)
+                      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/ann/neural_network.py", line 114, in backward
+    grad_W0 , grad_b0 = self.layers[0].backward(grad_ai , batch_size)
+                        ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/ann/neural_layer.py", line 57, in backward
+    self.grad_bi = np.sum(grad_ai , axis=1 , keepdims=True)/batch_size
+                   ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/numpy/_core/fromnumeric.py", line 2299, in _sum_dispatcher
+    def _sum_dispatcher(a, axis=None, dtype=None, out=None, keepdims=None,
+
+KeyboardInterrupt

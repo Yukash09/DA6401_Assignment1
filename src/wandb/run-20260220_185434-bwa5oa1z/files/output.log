@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/train.py", line 85, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/train.py", line 60, in main
+    (X_train , y_train) , (X_test , y_test)= utils.data_loader.load_data(args.dataset)
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/utils/data_loader.py", line 26, in load_data
+    if seen[count] < 5:
+       ~~~~^^^^^^^
+IndexError: list index out of range

@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/train.py", line 85, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/train.py", line 60, in main
+    (X_train , y_train) , (X_test , y_test)= utils.data_loader.load_data(args.dataset)
+                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/utils/data_loader.py", line 33, in load_data
+    table = wandb.Table(columns=["Image" , "Label"] , data=images)
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/sdk/data_types/table.py", line 285, in __init__
+    self._init_from_list(data, columns, optional, dtype)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/sdk/data_types/table.py", line 315, in _init_from_list
+    self.add_data(*row)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/sdk/data_types/table_decorators.py", line 42, in wrapper
+    return method(self, *args, **kwargs)
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/sdk/data_types/table_decorators.py", line 58, in wrapper
+    res = method(self, *args, **kwargs)
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/sdk/data_types/table.py", line 520, in add_data
+    raise ValueError(
+        f"This table expects {len(self.columns)} columns: {self.columns}, found {len(data)}"
+    )
+ValueError: This table expects 2 columns: ['Image', 'Label'], found 0
