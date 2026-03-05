@@ -26,6 +26,8 @@ class momentum:
     def __init__(self , lr , num_layers):
         self.lr = lr 
         self.gamma = 0.09 
+        self.num_layers = num_layers 
+        self.v_prev = np.zeros
 
 class nag:
     pass

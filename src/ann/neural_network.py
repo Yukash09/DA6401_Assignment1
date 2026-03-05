@@ -34,7 +34,7 @@ class NeuralNetwork:
 
         self.num_layers = cli_args.hidden_size 
         self.lr = cli_args.learning_rate 
-        self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr)
+        self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr  , self.num_layers)
 
         self.layers = [] 
         self.act_fns = []
