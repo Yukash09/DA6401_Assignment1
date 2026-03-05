@@ -55,7 +55,8 @@ def parse_args_error(args):
         args.activation = ["sigmoid"] * args.num_layers 
 
     if len(args.hidden_size) != len(args.activation):
-        raise ValueError(f"Mismatch between hidden_size list size{len(args.hidden_size)} and activations list size {len(args.activation)}")
+        args.activation = [args.activation[0]]*args.hidden_size
+        # raise ValueError(f"Mismatch between hidden_size list size{len(args.hidden_size)} and activations list size {len(args.activation)}")
     
     if len(args.hidden_size) != args.num_layers:
         raise ValueError(f"Mismatch between hidden_size list size {len(args.hidden_size)} and Number of layers {args.num_layers}")
