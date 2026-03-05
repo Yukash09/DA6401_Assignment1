@@ -125,8 +125,9 @@ def main():
 
     # input_neurons = len(X_test[0])
     # output_neurons = len(y_test[0])
+    raise ValueError(f"I will error out before you hehe") 
     model = NeuralNetwork(args)
-    print("Hehehehaw" , file=sys.std.err)
+
     model_data = load_model(args.model_path)
     model.load(model_data)
     results = evaluate_model(model , X_test , y_test)    

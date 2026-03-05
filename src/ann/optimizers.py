@@ -14,9 +14,11 @@ class sgd:
     def __init__(self , lr):
         self.lr = lr 
 
-    def update_params(self , Wi , bi , dWi , dbi):
-        Wi -= self.lr * (dWi)
-        bi -= self.lr * (dbi)
+    def update_params(self , Wi , bi , dWi , dbi , alpha = 0):
+        Wi -= self.lr * (dWi + alpha * Wi)
+        bi -= self.lr * (dbi) # We don't do regularization for biases 
 
 class momentum:
-    pass
+    def __init__(self , lr):
+        self.lr = lr 
+        self.gamma = 0.09 
