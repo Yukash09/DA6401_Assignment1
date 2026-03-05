@@ -1,0 +1,18 @@
+2026-02-26 22:50:17,580 INFO    Thread-5 (_run_job):56169 [wandb_init.py:setup_run_log_directory():717] Logging user logs to /mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/wandb/run-20260226_225017-hqkpmz27/logs/debug.log
+2026-02-26 22:50:17,580 INFO    Thread-5 (_run_job):56169 [wandb_init.py:setup_run_log_directory():718] Logging internal logs to /mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/wandb/run-20260226_225017-hqkpmz27/logs/debug-internal.log
+2026-02-26 22:50:17,581 INFO    Thread-5 (_run_job):56169 [wandb_init.py:init():844] calling init triggers
+2026-02-26 22:50:17,581 INFO    Thread-5 (_run_job):56169 [wandb_init.py:init():849] wandb.init called with sweep_config: {'activation': 'tanh', 'batch_size': 64, 'hidden_size': 32, 'learning_rate': 0.05, 'loss': 'cross_entropy', 'num_layers': 4, 'optimizer': 'sgd', 'weight_init': 'random'}
+config: {'_wandb': {}}
+2026-02-26 22:50:17,584 ERROR   wandb-AsyncioManager-main:56169 [asyncio_manager.py:fn_wrap_exceptions():183] Uncaught exception in run_soon callback.
+Traceback (most recent call last):
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/sdk/lib/asyncio_manager.py", line 181, in fn_wrap_exceptions
+    await fn()
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/sdk/lib/service/service_client.py", line 38, in publish
+    await self._send_server_request(request)
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/sdk/lib/service/service_client.py", line 64, in _send_server_request
+    await self._writer.drain()
+  File "/usr/lib64/python3.13/asyncio/streams.py", line 386, in drain
+    await self._protocol._drain_helper()
+  File "/usr/lib64/python3.13/asyncio/streams.py", line 166, in _drain_helper
+    raise ConnectionResetError('Connection lost')
+ConnectionResetError: Connection lost

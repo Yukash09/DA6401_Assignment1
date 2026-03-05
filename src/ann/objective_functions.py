@@ -19,17 +19,24 @@ class mse:
     
     def derivative(self , y_pred , y_ground):
         diff = y_pred - y_ground 
-        mse_dt = 2*diff / (len(diff))
+        # print("Inside MSE - len(diff[0]) = " , len(diff[0]))
+        mse_dt = 2*diff / (len(diff[0]))
         return mse_dt
     
 class cross_entropy:
-    def evaluate(self , y_pred , y_ground , batch_size):
+    def evaluate(self , y_pred , y_ground):
         epsilon = 1e-14
         y_pred_clipped = np.clip(y_pred , epsilon , 1 - epsilon)
         cross_entropy_total = -np.sum(y_ground * np.log(y_pred_clipped) , axis=1)
         result = np.mean(cross_entropy_total)
         return result 
 
-    def derivative(self , y_pred , y_ground , batch_size):
-        result = (y_pred - y_ground)
+    # def derivative(self , y_pred , y_ground , batch_size):
+    #     result = (y_pred - y_ground)
+    #     return result 
+
+    def derivative(self , y_pred , y_ground):
+        epsilon = 1e-14 
+        y_pred_clipped = np.clip(y_pred , epsilon , 1 - epsilon)
+        result = -(y_ground / y_pred_clipped)
         return result 

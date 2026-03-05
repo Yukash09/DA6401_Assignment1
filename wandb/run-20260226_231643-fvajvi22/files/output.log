@@ -1,0 +1,109 @@
+Training set size:48000
+Validation set size:12000
+Epoch number: 0
+Total_loss per epoch: 0.09028605359849523
+Total_accuracy: 0.10745833333333334
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08997195381607105
+Validation accuracy: 0.11258333333333333
+Epoch number: 1
+Total_loss per epoch: 0.08998317386382346
+Total_accuracy: 0.11220833333333333
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08996659711027732
+Validation accuracy: 0.11258333333333333
+Epoch number: 2
+Total_loss per epoch: 0.08998274728598492
+Total_accuracy: 0.1123125
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08996935104639112
+Validation accuracy: 0.11258333333333333
+Epoch number: 3
+Total_loss per epoch: 0.08998376483816763
+Total_accuracy: 0.11220833333333333
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08997271108713227
+Validation accuracy: 0.11258333333333333
+Epoch number: 4
+Total_loss per epoch: 0.089981879605807
+Total_accuracy: 0.1119375
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08996787281158704
+Validation accuracy: 0.11258333333333333
+Epoch number: 5
+Total_loss per epoch: 0.0899827986938339
+Total_accuracy: 0.11204166666666666
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08997045292264781
+Validation accuracy: 0.11258333333333333
+Epoch number: 6
+Total_loss per epoch: 0.08997932240750761
+Total_accuracy: 0.111875
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08996715609010617
+Validation accuracy: 0.11258333333333333
+Epoch number: 7
+Total_loss per epoch: 0.08998213367141863
+Total_accuracy: 0.1123125
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08996563204153284
+Validation accuracy: 0.11258333333333333
+Epoch number: 8
+Total_loss per epoch: 0.08998119864915136
+Total_accuracy: 0.11197916666666667
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08997069359539121
+Validation accuracy: 0.11258333333333333
+Epoch number: 9
+Total_loss per epoch: 0.08998178347903615
+Total_accuracy: 0.1121875
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.0899775379828108
+Validation accuracy: 0.11258333333333333
+Epoch number: 10
+Total_loss per epoch: 0.08998226819627653
+Total_accuracy: 0.11220833333333333
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08997088133748211
+Validation accuracy: 0.11258333333333333
+Epoch number: 11
+Total_loss per epoch: 0.08998339577576445
+Total_accuracy: 0.11229166666666666
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08997306948621597
+Validation accuracy: 0.11258333333333333
+Epoch number: 12
+Total_loss per epoch: 0.08998438978805921
+Total_accuracy: 0.112375
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08996477237390667
+Validation accuracy: 0.11258333333333333
+Epoch number: 13
+Total_loss per epoch: 0.08998284142072274
+Total_accuracy: 0.11214583333333333
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.08997667843658953
+Validation accuracy: 0.11258333333333333
+Epoch number: 14
+Total_loss per epoch: 0.0899823867641473
+Total_accuracy: 0.11208333333333333
+True label counts: (array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), array([1206, 1351, 1176, 1228, 1184, 1048, 1208, 1279, 1127, 1193]))
+Predicted label counts: (array([1]), array([12000]))
+Validation Loss: 0.0899625581250129
+Validation accuracy: 0.11258333333333333
+Sweep complete:  2
+Model saved successfully to ./models/sweep1.npz

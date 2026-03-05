@@ -1,0 +1,12 @@
+{"time":"2026-02-26T22:44:34.174247537+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-02-26T22:44:38.234522443+05:30","level":"INFO","msg":"stream: created new stream","id":"dnt91zdl"}
+{"time":"2026-02-26T22:44:38.234990478+05:30","level":"INFO","msg":"handler: started","stream_id":"dnt91zdl"}
+{"time":"2026-02-26T22:44:38.235652592+05:30","level":"INFO","msg":"stream: started","id":"dnt91zdl"}
+{"time":"2026-02-26T22:44:38.235649476+05:30","level":"INFO","msg":"writer: started","stream_id":"dnt91zdl"}
+{"time":"2026-02-26T22:44:38.235694499+05:30","level":"INFO","msg":"sender: started","stream_id":"dnt91zdl"}
+{"time":"2026-02-26T22:44:46.66133249+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-26T22:44:48.343778718+05:30","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-02-26T22:44:48.351147747+05:30","level":"INFO","msg":"stream: closing","id":"dnt91zdl"}
+{"time":"2026-02-26T22:44:48.351279701+05:30","level":"INFO","msg":"handler: closed","stream_id":"dnt91zdl"}
+{"time":"2026-02-26T22:44:48.351631682+05:30","level":"INFO","msg":"sender: closed","stream_id":"dnt91zdl"}
+{"time":"2026-02-26T22:44:48.351705258+05:30","level":"INFO","msg":"stream: closed","id":"dnt91zdl"}

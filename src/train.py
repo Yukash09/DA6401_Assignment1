@@ -5,7 +5,7 @@ Entry point for training neural networks with command-line arguments
 
 import argparse
 from ann import NeuralNetwork
-import utils.data_loader
+from utils import load_data
 import numpy as np
 import wandb
 
@@ -31,8 +31,8 @@ def parse_arguments():
 
     parser.add_argument("-d" , "--dataset" , type = str , help = "Sets the dataset. Uses mnist by default."
                          , choices = ["mnist" , "fashion_mnist"] , default = "mnist")
-    parser.add_argument("-e" , "--epochs" , type = int , help = "Number of training epochs." , default = 1) # should be non-negative
-    parser.add_argument("-b" , "--batch_size" , type = int , help = "Mini-batch size." , default = 1) # should be non-negative
+    parser.add_argument("-e" , "--epochs" , type = int , help = "Number of training epochs." , default = 5) # should be non-negative
+    parser.add_argument("-b" , "--batch_size" , type = int , help = "Mini-batch size." , default = 8) # should be non-negative
     parser.add_argument("-l" , "--loss" , type = str , help = "Loss function for the ANN. Uses cross_entropy by default." , choices = ["mse" , "cross_entropy"] , default = "cross_entropy")
     parser.add_argument("-o" , "--optimizer" , type = str , help = "Optimizer for the ANN. Uses sgd by default." , choices = ["sgd" , "momentum" , "nag", "rmsprop" , "adam" , "nadam"] , default = "sgd" )
     parser.add_argument("-lr" , "--learning_rate" , type = float , help = "Learning rate for the ANN. Default learning rate is set to 0.1." , default = 0.1) # should be non-negative
@@ -41,8 +41,8 @@ def parse_arguments():
     parser.add_argument("-sz" , "--hidden_size", nargs = '+' , help = "Number of neurons in each hidden layer (list of values). Defaults to [32 , 32 , ...]" , default = [16 , 16]) # should be non-negative , should match the number of hidden layers. 
     parser.add_argument("-a" , "--activation" , help = "Activation function for each hidden layer." , nargs = '+' , choices = ["sigmoid" , "tanh" , "relu"]) # should match the number of hidden layers.
     parser.add_argument("-w_i" , "--weight_init" , type = str , help = "Initialization of weights using random or xavier. Uses 'random' by default." , choices = ["random" , "xavier"] , default = "random") 
-    parser.add_argument("-m" , "--model_path" , type = str , help = "Path to save model. Saves in the current directory by default." , default = "./")
-    parser.add_argument("-wb" , "--wandb_project" , type = str , help = "W&B Project name")
+    parser.add_argument("-m" , "--model_path" , type = str , help = "Path to save model. Saves in the current directory by default." , default = "./models/model.npz")
+    parser.add_argument("-w_p" , "--wandb_project" , type = str , help = "W&B Project name")
     return parser.parse_args()
 
 def parse_args_error(args):
@@ -66,25 +66,50 @@ def parse_args_error(args):
     if args.batch_size <= 0:
         raise ValueError(f"Batch size must be positive")
     
-    if args.lr <= 0:
+    if args.learning_rate <= 0:
         raise ValueError(f"Learning Rate should be positive")
 
 
-def main():
-    """
-    Main training function.
-    """
+wb_config = {
+    'method': 'bayes' , 
+    'metric': {'name': 'val_accuracy' , 'goal': 'maximize'} , 
+    'parameters': {
+        'learning_rate': {'values': [0.001 , 0.005 , 0.01 , 0.05 , 0.1 , 0.5]} , 
+        'optimizer': {'values': ['sgd']},
+        'batch_size': {'values': [8 , 16 , 32 , 64 , 128]},
+        'weight_init': {'values': ['random' , 'xavier' , 'zeroes']}, 
+        'activation': {'values': ['sigmoid' , 'tanh' , 'relu']},
+        'hidden_size': {'values': [16 , 32 , 48 , 64 , 128]},
+        'num_layers': {'values': [2 , 3 , 4 , 6]},
+        'loss': {'values': ['cross_entropy' , 'mse']}
+    }
+}
+sweep_count = 0 
+def hyperparameter_sweep():
+    global sweep_count
+    sweep_run = wandb.init(project="DA6401_Assignment1")
+    config = wandb.config
     args = parse_arguments()
     parse_args_error(args)
-    
-    (X_train , y_train) , (X_test , y_test)= utils.data_loader.load_data(args.dataset) 
+
+    args.learning_rate = config.learning_rate 
+    args.optimizer = config.optimizer 
+    args.batch_size = config.batch_size 
+    args.weight_init = config.weight_init 
+    args.num_layers = config.num_layers 
+    args.loss = config.loss
+    args.hidden_size = [config.hidden_size]*config.num_layers
+    args.activation = [config.activation]*config.num_layers 
+    args.model_path = f"./models/sweep{sweep_count}.npz"
+    args.epochs = 15
+
+    (X_train , y_train) , (X_test , y_test) = load_data(args.dataset) 
 
     # X_train = np.array([[1 , 2 , 3] , [1 , 4 , 4] , [1 , 0 , 0] , [1 , 1, 2]])
     # y_train = np.array([[0 , 0 , 1] , 
     #            [0 , 1 , 0] , 
     #            [1 , 0 , 0] , 
-    #            [0 , 1 , 0]])
-    
+    #            [0 , 1 , 0]])    
 
     # print(X_train[0]) 
     # print(y_train)
@@ -95,11 +120,41 @@ def main():
     output_neurons = len(y_train[0])
     
     model = NeuralNetwork(args , input_neurons , output_neurons) 
+    model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size) 
+    sweep_count += 1   
+    print("Sweep complete: " , sweep_count) 
+    model.save()
+    wandb.finish()
 
-    model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size)
+
+def main():
+    """
+    Main training function.
+    """
+    args = parse_arguments()
+    parse_args_error(args)
     
+
+    # X_train = np.array([[1 , 2 , 3] , [1 , 4 , 4] , [1 , 0 , 0] , [1 , 1, 2]])
+    # y_train = np.array([[0 , 0 , 1] , 
+    #            [0 , 1 , 0] , 
+    #            [1 , 0 , 0] , 
+    #            [0 , 1 , 0]])    
+
+    # print(X_train[0]) 
+    # print(y_train)
+    # print(X_test[0])
+    # print(y_test)
+
+
+    (X_train , y_train) , (X_test , y_test) = load_data(args.dataset) 
+    model = NeuralNetwork(args) 
+    model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size)    
     print("Training complete!")
+    model.save()
 
 
 if __name__ == '__main__':
-    main()
+    sweep_id = wandb.sweep(wb_config , project="DA6401_Assignment1")
+    wandb.agent(sweep_id , hyperparameter_sweep , count=100)
+    # main()

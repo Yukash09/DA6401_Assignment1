@@ -1,0 +1,9 @@
+{"time":"2026-02-26T23:23:55.289745496+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-02-26T23:23:57.347975256+05:30","level":"INFO","msg":"stream: created new stream","id":"geda4ju9"}
+{"time":"2026-02-26T23:23:57.34851406+05:30","level":"INFO","msg":"handler: started","stream_id":"geda4ju9"}
+{"time":"2026-02-26T23:23:57.349346086+05:30","level":"INFO","msg":"stream: started","id":"geda4ju9"}
+{"time":"2026-02-26T23:23:57.349366534+05:30","level":"INFO","msg":"writer: started","stream_id":"geda4ju9"}
+{"time":"2026-02-26T23:23:57.349420894+05:30","level":"INFO","msg":"sender: started","stream_id":"geda4ju9"}
+{"time":"2026-02-26T23:24:53.19250696+05:30","level":"INFO","msg":"stream: closing","id":"geda4ju9"}
+{"time":"2026-02-26T23:24:53.96578861+05:30","level":"ERROR","msg":"sender: sendSummary called after exit"}
+{"time":"2026-02-26T23:24:53.974231793+05:30","level":"WARN","msg":"sender: received Exit record more than once, ignoring"}

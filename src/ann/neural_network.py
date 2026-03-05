@@ -2,33 +2,43 @@
 Main Neural Network Model class
 Handles forward and backward propagation loops
 """
+
 import numpy as np 
 import ann.neural_layer
 import ann.activations
 import ann.objective_functions
 import ann.optimizers
+from utils import load_data
+import wandb
 
 class NeuralNetwork:
     """
     Main model class that orchestrates the neural network training and inference.
     """
     
-    def __init__(self, cli_args , input_neurons , output_neurons):
+    def __init__(self, cli_args):
         """
         Initialize the neural network.
 
         Args:
             cli_args: Command-line arguments for configuring the network
         """
+        (X_train , y_train) , (X_test , y_test) = load_data(cli_args.dataset) 
+        input_neurons = len(X_train[0]) 
+        output_neurons = len(y_train[0])
         self.cli_fns = cli_args.activation
         self.loss_fn = ann.objective_functions.get_fn(cli_args.loss)
+
         self.output_activation = ann.activations.get_fn("softmax") 
         self.w_init = cli_args.weight_init
+
         self.num_layers = cli_args.hidden_size 
         self.lr = cli_args.learning_rate 
         self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr)
+
         self.layers = [] 
         self.act_fns = []
+        self.model_path = cli_args.model_path
 
         prev_layer = input_neurons 
         count = 0
@@ -44,7 +54,7 @@ class NeuralNetwork:
             # new_layer.print()
             count += 1
 
-        output_layer = ann.neural_layer.Layer(self.w_init , output_neurons , prev_layer , ann.activations.get_fn("softmax"))
+        output_layer = ann.neural_layer.Layer(self.w_init , output_neurons , prev_layer , self.output_activation)
         self.layers.append(output_layer)   
 
     
@@ -97,8 +107,11 @@ class NeuralNetwork:
         """
 
         batch_size = len(y_true)
+        loss_derivative = self.loss_fn.derivative(y_pred , y_true) 
+        error_signal = self.output_activation.derivative(y_pred , loss_derivative)
+
         # last_layer = self.layers[-1]
-        grad_ai = np.transpose(self.loss_fn.derivative(y_pred , y_true , batch_size))
+        grad_ai = np.transpose(error_signal)
         self.grad_w = []
         self.grad_b = []
 
@@ -178,7 +191,7 @@ class NeuralNetwork:
                 # print("Predictions:" , self.prediction(y_pred))
                 # print("Ground truth" , y_batch)
 
-                loss = self.loss_fn.evaluate(y_pred, y_batch, act_batch_size)
+                loss = self.loss_fn.evaluate(y_pred, y_batch)
                 accuracy = np.sum(self.prediction(y_pred) == np.argmax(y_batch , axis = 1))
                 # print(f"Batch Loss: {loss}")
                 # print(f"Batch correct predictions: {accuracy}")
@@ -195,7 +208,24 @@ class NeuralNetwork:
             print(f"Total_loss per epoch: {loss_epoch}")
             print(f"Total_accuracy: {total_accuracy}")
 
-            validation_loss , validation_accuracy = self.evaluate(X_valid , y_valid) 
+            validation_loss , validation_accuracy , precision , recall , f1 , avg_recall , avg_precision , avg_f1 , logits = self.evaluate(X_valid , y_valid) 
+            y_true_conf = np.argmax(y_valid , axis=1).flatten().tolist()
+            y_pred_conf = self.prediction((self.output_activation.evaluate(logits))).flatten().tolist()
+            wandb.log({
+                "epoch": epoch,
+                "train_loss": loss_epoch,
+                "train_accuracy": total_accuracy,
+                "val_loss": validation_loss,
+                "val_accuracy": validation_accuracy,
+                "val_precision": precision,
+                "val_recall": recall,
+                "val_f1": f1,
+                "val_avg_recall": avg_recall,
+                "val_avg_precision": avg_precision,
+                "val_avg_f1": avg_f1,
+                "confusion_matrix": wandb.plot.confusion_matrix(probs=None , y_true = y_true_conf , preds = y_pred_conf , class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"])
+            })
+
 
             print(f"Validation Loss: {validation_loss}")
             print(f"Validation accuracy: {validation_accuracy}")
@@ -205,10 +235,64 @@ class NeuralNetwork:
         Evaluate the network on given data.
         """
         logits = self.forward(X) 
+        print(f"Logits:{len(logits)} , {len(logits[0])}" , logits)
         y_pred = self.output_activation.evaluate(logits)
-        loss = self.loss_fn.evaluate(y_pred , y , len(y))
-        accuracy = np.mean(self.prediction(y_pred) == np.argmax(y , axis = 1))
-        return loss , accuracy 
+        print(f"ypred:{len(y_pred)} , {len(y_pred[0])}" , y_pred)
+        loss = self.loss_fn.evaluate(y_pred , y)
+
+        pred_labels = self.prediction(y_pred)
+        true_labels = np.argmax(y , axis = 1)
+        accuracy = np.mean(pred_labels == true_labels)
+
+
+        print("True label counts:", np.unique(true_labels, return_counts=True))
+        print("Predicted label counts:", np.unique(pred_labels, return_counts=True))
+
+        precision = []
+        recall = []
+        f1 = []
+
+        for label in range(y.shape[1]):
+            true_positive = np.sum((pred_labels == label) & (true_labels == label)) 
+            false_positive = np.sum((pred_labels == label) & (~(true_labels == label)))
+            false_negative = np.sum((~(pred_labels == label)) & (true_labels == label))
+            true_negative = np.sum((~(pred_labels == label)) & (~(true_labels == label)))
+
+            label_precision = true_positive / (true_positive + false_positive + 1e-14)
+            label_recall = true_positive / (true_positive + false_negative + 1e-14)
+            label_f1 = 0 if (label_recall + label_precision == 0) else (2 * (label_precision * label_recall))/(label_recall + label_precision)
+
+            precision.append(label_precision)
+            recall.append(label_recall)
+            f1.append(label_f1)
+
+        
+        avg_precision = np.mean(precision)
+        avg_recall = np.mean(recall)
+        avg_f1 = np.mean(f1)
+
+        return loss , accuracy , precision , recall , f1 , avg_recall , avg_precision , avg_f1 , logits
     
     def prediction(self , y_pred):
         return np.argmax(y_pred , axis = 1)
+    
+    def save(self):
+        wb = {}
+
+        for i , layer in enumerate(self.layers):
+            wb[f'W_{i}'] = layer.Wi 
+            wb[f'b_{i}'] = layer.bi
+
+        np.savez_compressed(self.model_path , **wb)
+        print(f"Model saved successfully to {self.model_path}")
+
+    def load(self , model_data):
+        count = 0 
+        for i , layer in enumerate(self.layers):
+            if f'W_{i}' in model_data and f'b_{i}' in model_data:
+                layer.Wi =model_data[f'W_{i}']
+                layer.bi = model_data[f'b_{i}']
+            else:
+                raise KeyError(f"Missing weights and biases for layer {i}")
+
+        print(f"Model parameters loaded successfully")

@@ -17,3 +17,6 @@ class sgd:
     def update_params(self , Wi , bi , dWi , dbi):
         Wi -= self.lr * (dWi)
         bi -= self.lr * (dbi)
+
+class momentum:
+    pass

@@ -20,7 +20,8 @@ class ReLu:
     name = "ReLu"
     def evaluate(self , x):
         self.x = x 
-        result = 0 if x < 0 else x
+        # result = 0 if x < 0 else x
+        result = np.maximum(0 , x)
         return result
     
     def derivative(self , post_x):
@@ -53,10 +54,16 @@ class softmax:
         self.x = x 
         arr = np.exp(x - np.max(x, axis=1, keepdims=True)) 
         sum = np.sum(arr , axis=1 , keepdims=True)
-        result = np.exp(x)/sum
+        result = arr/sum
         return result 
     
-    def derivative(self , x):
-        pass
+    # def derivative(self , post_x):
+    #     pass
+
+    def derivative(self , post_x , loss_derivative):
+    # For some reason the assignment wants us to calculate softmax derivative and pair it with mse for a classification problem :(
+        arr = np.sum(post_x * loss_derivative , axis=1 , keepdims=True)
+        result = post_x * (loss_derivative - arr) 
+        return result
 
 
