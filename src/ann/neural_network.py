@@ -26,7 +26,7 @@ class NeuralNetwork:
         (X_train , y_train) , (X_test , y_test) = load_data(cli_args.dataset) 
         input_neurons = len(X_train[0]) 
         output_neurons = len(y_train[0])
-        self.cli_fns = cli_args.activation
+        
         self.loss_fn = ann.objective_functions.get_fn(cli_args.loss)
 
         self.output_activation = ann.activations.get_fn("softmax") 
@@ -34,6 +34,7 @@ class NeuralNetwork:
         self.w_decay = cli_args.weight_decay
 
         self.num_layers = cli_args.hidden_size 
+        self.cli_fns = [cli_args.activation] * cli_args.num_layers
         self.lr = cli_args.learning_rate 
         self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr  , self.num_layers)
 
@@ -284,11 +285,13 @@ class NeuralNetwork:
             wb[f'W_{i}'] = layer.Wi 
             wb[f'b_{i}'] = layer.bi
 
-        np.savez_compressed(self.model_path , **wb)
+        np.save(self.model_path , wb)
         print(f"Model saved successfully to {self.model_path}")
 
     def load(self , model_data):
         count = 0 
+        if isinstance(model_data , np.ndarray) and model_data.shape == ():
+            model_data = model_data.item()
         for i , layer in enumerate(self.layers):
             if f'W_{i}' in model_data and f'b_{i}' in model_data:
                 layer.Wi =model_data[f'W_{i}']

@@ -24,7 +24,7 @@ def parse_arguments():
 
     parser = argparse.ArgumentParser(description='Run inference on test set')
 
-    parser.add_argument("-m" , "--model_path" , type = str , help = "Path to load model. Saves in the current directory by default." , default = "./models/model.npz")
+    parser.add_argument("-m" , "--model_path" , type = str , help = "Path to load model. Saves in the current directory by default." , default = "./models/model.npy")
     parser.add_argument("-d" , "--dataset" , type = str , help = "Sets the dataset. Uses mnist by default."
                          , choices = ["mnist" , "fashion_mnist"] , default = "mnist")
     parser.add_argument("-e" , "--epochs" , type = int , help = "Number of training epochs." , default = 5) # should be non-negative
@@ -46,11 +46,11 @@ def parse_args_error(args):
     """
     if args.hidden_size is None:
         args.hidden_size = ["32"] * args.num_layers
-    if args.activation is None:
-        args.activation = ["sigmoid"] * args.num_layers 
+    # if args.activation is None:
+    #     args.activation = ["sigmoid"] * args.num_layers 
 
-    if len(args.hidden_size) != len(args.activation):
-        args.activation = [args.activation[0]]*len(args.hidden_size)
+    # if len(args.hidden_size) != len(args.activation):
+    #     args.activation = [args.activation[0]]*len(args.hidden_size)
     if len(args.hidden_size) != args.num_layers:
         raise ValueError(f"Mismatch between hidden_size list size {len(args.hidden_size)} and Number of layers {args.num_layers}")
     

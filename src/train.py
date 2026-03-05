@@ -39,9 +39,9 @@ def parse_arguments():
     parser.add_argument("-wd" , "--weight_decay" , type = float , help = "Weight decay for L2 regularization." , default = 0.1) # should be non-negative
     parser.add_argument("-nhl" , "--num_layers" , type = int , help = "Number of hidden layers in the ANN. Default number of hidden layers is 3." , default = 3) # should be non-negative
     parser.add_argument("-sz" , "--hidden_size", nargs = '+' , help = "Number of neurons in each hidden layer (list of values). Defaults to [32 , 32 , ...]" , default = [16 , 16]) # should be non-negative , should match the number of hidden layers. 
-    parser.add_argument("-a" , "--activation" , help = "Activation function for each hidden layer." , nargs = '+' , choices = ["sigmoid" , "tanh" , "relu"] , default = ['sigmoid' , 'sigmoid']) # should match the number of hidden layers.
+    parser.add_argument("-a" , "--activation" , help = "Activation function for each hidden layer." , type = str  , choices = ["sigmoid" , "tanh" , "relu"] , default = 'sigmoid') # should match the number of hidden layers.
     parser.add_argument("-w_i" , "--weight_init" , type = str , help = "Initialization of weights using random or xavier. Uses 'random' by default." , choices = ["random" , "xavier"] , default = "random") 
-    parser.add_argument("-m" , "--model_path" , type = str , help = "Path to save model. Saves in the current directory by default." , default = "./models/model.npz")
+    parser.add_argument("-m" , "--model_path" , type = str , help = "Path to save model. Saves in the current directory by default." , default = "./models/model.npy")
     parser.add_argument("-w_p" , "--wandb_project" , type = str , help = "W&B Project name")
     return parser.parse_args()
 
@@ -51,11 +51,11 @@ def parse_args_error(args):
     """
     if args.hidden_size is None:
         args.hidden_size = ["32"] * args.num_layers
-    if args.activation is None:
-        args.activation = ["sigmoid"] * args.num_layers 
+    # if args.activation is None:
+    #     args.activation = ["sigmoid"] * args.num_layers 
 
-    if len(args.hidden_size) != len(args.activation):
-        args.activation = [args.activation[0]]*len(args.hidden_size)
+    # if len(args.hidden_size) != len(args.activation):
+    #     args.activation = [args.activation[0]]*len(args.hidden_size)
         # raise ValueError(f"Mismatch between hidden_size list size{len(args.hidden_size)} and activations list size {len(args.activation)}")
     
     if len(args.hidden_size) != args.num_layers:
@@ -134,7 +134,7 @@ def main():
     """
     Main training function.
     """
-    raise ValueError(f"I will error out before you hehe") 
+    # raise ValueError(f"I will error out before you hehe") 
     args = parse_arguments()
     parse_args_error(args)
     
@@ -160,5 +160,5 @@ def main():
 
 if __name__ == '__main__':
     # sweep_id = wandb.sweep(wb_config , project="DA6401_Assignment1")
-    # wandb.agent(sweep_id , hyperparameter_sweep , count=200)
+    # wandb.agent(sweep_id , hyperparameter_sweep , count=150)
     main()
