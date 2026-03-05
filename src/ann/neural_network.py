@@ -283,8 +283,8 @@ class NeuralNetwork:
         wb = {}
 
         for i , layer in enumerate(self.layers):
-            wb[f'W_{i}'] = layer.Wi 
-            wb[f'b_{i}'] = layer.bi
+            wb[f'W{i}'] = layer.Wi 
+            wb[f'b{i}'] = layer.bi
 
         np.save(self.model_path , wb)
         print(f"Model saved successfully to {self.model_path}")
@@ -294,9 +294,9 @@ class NeuralNetwork:
         if isinstance(model_data , np.ndarray) and model_data.shape == ():
             model_data = model_data.item()
         for i , layer in enumerate(self.layers):
-            if f'W_{i}' in model_data and f'b_{i}' in model_data:
-                layer.Wi =model_data[f'W_{i}']
-                layer.bi = model_data[f'b_{i}']
+            if f'W{i}' in model_data and f'b{i}' in model_data:
+                layer.Wi =model_data[f'W{i}']
+                layer.bi = model_data[f'b{i}']
             else:
                 raise KeyError(f"Missing weights and biases for layer {i}")
 
