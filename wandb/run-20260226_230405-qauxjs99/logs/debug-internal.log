@@ -1,0 +1,12 @@
+{"time":"2026-02-26T23:04:05.290615103+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-02-26T23:04:08.446747128+05:30","level":"INFO","msg":"stream: created new stream","id":"qauxjs99"}
+{"time":"2026-02-26T23:04:08.447062951+05:30","level":"INFO","msg":"handler: started","stream_id":"qauxjs99"}
+{"time":"2026-02-26T23:04:08.447665725+05:30","level":"INFO","msg":"stream: started","id":"qauxjs99"}
+{"time":"2026-02-26T23:04:08.44771708+05:30","level":"INFO","msg":"sender: started","stream_id":"qauxjs99"}
+{"time":"2026-02-26T23:04:08.44771671+05:30","level":"INFO","msg":"writer: started","stream_id":"qauxjs99"}
+{"time":"2026-02-26T23:04:35.063890849+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-26T23:04:36.195813365+05:30","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-02-26T23:04:36.199719775+05:30","level":"INFO","msg":"stream: closing","id":"qauxjs99"}
+{"time":"2026-02-26T23:04:36.199801917+05:30","level":"INFO","msg":"handler: closed","stream_id":"qauxjs99"}
+{"time":"2026-02-26T23:04:36.200126507+05:30","level":"INFO","msg":"sender: closed","stream_id":"qauxjs99"}
+{"time":"2026-02-26T23:04:36.200194633+05:30","level":"INFO","msg":"stream: closed","id":"qauxjs99"}

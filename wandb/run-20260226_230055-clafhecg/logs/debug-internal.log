@@ -1,0 +1,12 @@
+{"time":"2026-02-26T23:00:55.804759328+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-02-26T23:00:58.538196891+05:30","level":"INFO","msg":"stream: created new stream","id":"clafhecg"}
+{"time":"2026-02-26T23:00:58.538613211+05:30","level":"INFO","msg":"handler: started","stream_id":"clafhecg"}
+{"time":"2026-02-26T23:00:58.539166964+05:30","level":"INFO","msg":"stream: started","id":"clafhecg"}
+{"time":"2026-02-26T23:00:58.539199895+05:30","level":"INFO","msg":"writer: started","stream_id":"clafhecg"}
+{"time":"2026-02-26T23:00:58.539194976+05:30","level":"INFO","msg":"sender: started","stream_id":"clafhecg"}
+{"time":"2026-02-26T23:01:24.634394491+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-02-26T23:01:26.382896786+05:30","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-02-26T23:01:26.388069305+05:30","level":"INFO","msg":"stream: closing","id":"clafhecg"}
+{"time":"2026-02-26T23:01:26.38820146+05:30","level":"INFO","msg":"handler: closed","stream_id":"clafhecg"}
+{"time":"2026-02-26T23:01:26.388635973+05:30","level":"INFO","msg":"sender: closed","stream_id":"clafhecg"}
+{"time":"2026-02-26T23:01:26.38872647+05:30","level":"INFO","msg":"stream: closed","id":"clafhecg"}

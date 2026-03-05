@@ -1,0 +1,4 @@
+[34m[1mwandb[0m: [33mWARNING[0m Ignoring project 'DA6401_Assignment1' when running a sweep.
+[34m[1mwandb[0m: [33mWARNING[0m Ignoring run_id 'bwa5oa1z' when running a sweep.
+[34m[1mwandb[0m: wandb.init() called while a run is active and reinit is set to 'default', so returning the previous run.
+Image size 10 5
