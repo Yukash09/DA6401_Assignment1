@@ -17,7 +17,7 @@ def get_fn(fn_name):
         raise ValueError("Unknown Activation function provided") #by default it should go to sigmoid, but idk how it works, need to fix
 
 class ReLu:
-    name = "ReLu"
+    name = "relu"
     def evaluate(self , x):
         self.x = x 
         # result = 0 if x < 0 else x
