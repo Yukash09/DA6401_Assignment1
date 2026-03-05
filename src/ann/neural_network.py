@@ -32,7 +32,7 @@ class NeuralNetwork:
         self.output_activation = ann.activations.get_fn("softmax") 
         self.w_init = cli_args.weight_init
 
-        self.num_layers = cli_args.hidden_layers
+        self.num_layers = cli_args.hidden_size 
         self.lr = cli_args.learning_rate 
         self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr)
 

@@ -38,7 +38,7 @@ def parse_arguments():
     parser.add_argument("-lr" , "--learning_rate" , type = float , help = "Learning rate for the ANN. Default learning rate is set to 0.1." , default = 0.1) # should be non-negative
     parser.add_argument("-wd" , "--weight_decay" , type = float , help = "Weight decay for L2 regularization." , default = 0.1) # should be non-negative
     parser.add_argument("-nhl" , "--num_layers" , type = int , help = "Number of hidden layers in the ANN. Default number of hidden layers is 3." , default = 3) # should be non-negative
-    parser.add_argument("-sz" , "--hidden_layers", nargs = '+' , help = "Number of neurons in each hidden layer (list of values). Defaults to [32 , 32 , ...]" , default = [16 , 16]) # should be non-negative , should match the number of hidden layers. 
+    parser.add_argument("-sz" , "--hidden_size", nargs = '+' , help = "Number of neurons in each hidden layer (list of values). Defaults to [32 , 32 , ...]" , default = [16 , 16]) # should be non-negative , should match the number of hidden layers. 
     parser.add_argument("-a" , "--activation" , help = "Activation function for each hidden layer." , nargs = '+' , choices = ["sigmoid" , "tanh" , "relu"]) # should match the number of hidden layers.
     parser.add_argument("-w_i" , "--weight_init" , type = str , help = "Initialization of weights using random or xavier. Uses 'random' by default." , choices = ["random" , "xavier"] , default = "random") 
     parser.add_argument("-m" , "--model_path" , type = str , help = "Path to save model. Saves in the current directory by default." , default = "./models/model.npz")
@@ -49,15 +49,15 @@ def parse_args_error(args):
     """
     Error handling for parsing arguments. 
     """
-    if args.hidden_layers is None:
+    if args.hidden_size is None:
         args.hidden_size = ["32"] * args.num_layers
     if args.activation is None:
         args.activation = ["sigmoid"] * args.num_layers 
 
-    if len(args.hidden_layers) != len(args.activation):
+    if len(args.hidden_size) != len(args.activation):
         raise ValueError(f"Mismatch between hidden_size list size{len(args.hidden_size)} and activations list size {len(args.activation)}")
     
-    if len(args.hidden_layers) != args.num_layers:
+    if len(args.hidden_size) != args.num_layers:
         raise ValueError(f"Mismatch between hidden_size list size {len(args.hidden_size)} and Number of layers {args.num_layers}")
     
     if args.epochs <= 0:
@@ -87,7 +87,7 @@ wb_config = {
 sweep_count = 0 
 def hyperparameter_sweep():
     global sweep_count
-    sweep_run = wandb.init(project="DA6401_Assignment1")
+    sweep_run = wandb.init(project="DA6401_Assignment1" , mode="disabled")
     config = wandb.config
     args = parse_arguments()
     parse_args_error(args)
