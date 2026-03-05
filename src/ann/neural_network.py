@@ -144,7 +144,7 @@ class NeuralNetwork:
 
         count = 0 
         for layer in self.layers:
-            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count]) 
+            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count) 
             count += 1
     
     def train(self, X_train, y_train, epochs, batch_size):
