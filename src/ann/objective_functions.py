@@ -12,6 +12,7 @@ def get_fn(fn_name):
         return cross_entropy() 
 
 class mse:
+    name = "mse" 
     def evaluate(self , y_pred , y_ground):
         arr1 = np.square(y_pred - y_ground) 
         mse_total = np.mean(arr1)
@@ -24,6 +25,7 @@ class mse:
         return mse_dt
     
 class cross_entropy:
+    name = "cross_entropy"
     def evaluate(self , y_pred , y_ground):
         epsilon = 1e-14
         y_pred_clipped = np.clip(y_pred , epsilon , 1 - epsilon)

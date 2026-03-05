@@ -13,6 +13,8 @@ def get_fn(fn_name):
         return tanh()
     elif fn_name == "softmax":
         return softmax()
+    elif fn_name == "identity":
+        return identity()
     else:
         raise ValueError("Unknown Activation function provided") #by default it should go to sigmoid, but idk how it works, need to fix
 
@@ -65,5 +67,13 @@ class softmax:
         arr = np.sum(post_x * loss_derivative , axis=1 , keepdims=True)
         result = post_x * (loss_derivative - arr) 
         return result
+    
+class identity:
+    name = "identity"
+    def evaluate(self , x):
+        return x 
+    
+    def derivative(self , post_x , loss_derivative):
+        return 1
 
 

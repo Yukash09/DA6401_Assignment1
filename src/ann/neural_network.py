@@ -30,7 +30,10 @@ class NeuralNetwork:
         
         self.loss_fn = ann.objective_functions.get_fn(cli_args.loss)
 
-        self.output_activation = ann.activations.get_fn("softmax") 
+        if self.loss_fn.name == "mse":
+            self.output_activation = ann.activations.get_fn("identity")
+        else:
+            self.output_activation = ann.activations.get_fn("softmax") 
         self.w_init = cli_args.weight_init
         self.w_decay = cli_args.weight_decay
 
@@ -147,7 +150,7 @@ class NeuralNetwork:
 
         count = 0 
         for layer in self.layers:
-            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , ) 
+            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
             count += 1
     
     def train(self, X_train, y_train, epochs, batch_size):
@@ -296,9 +299,9 @@ class NeuralNetwork:
         for i , layer in enumerate(self.layers):
             if f'W{i}' in model_data and f'b{i}' in model_data:
                 layer.Wi =model_data[f'W{i}']
-                print("LayerWs", layer.Wi , file=sys.stderr)
+                # print("LayerWs", layer.Wi , file=sys.stderr)
                 layer.bi = model_data[f'b{i}']
-                print("Layerbs" , layer.bi , file=sys.stderr)
+                # print("Layerbs" , layer.bi , file=sys.stderr)
             else:
                 raise KeyError(f"Missing weights and biases for layer {i}")
 
@@ -318,7 +321,7 @@ class NeuralNetwork:
             b_key = f"b{i}"
             if w_key in weight_dict:
                 layer.Wi = weight_dict[w_key].copy()
-                print("LayerW", layer.Wi , file=sys.stderr)
+                # print("LayerW", layer.Wi , file=sys.stderr)
             if b_key in weight_dict:
                 layer.bi = weight_dict[b_key].copy()
-                print("Layerb" , layer.bi , file=sys.stderr)
+                # print("Layerb" , layer.bi , file=sys.stderr)
