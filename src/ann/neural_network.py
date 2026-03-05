@@ -316,5 +316,7 @@ class NeuralNetwork:
             b_key = f"b{i}"
             if w_key in weight_dict:
                 layer.W = weight_dict[w_key].copy()
+                print("LayerW", layer.W , file=sys.stderr)
             if b_key in weight_dict:
                 layer.b = weight_dict[b_key].copy()
+                print("Layerb" , layer.b , file=sys.stderr)
