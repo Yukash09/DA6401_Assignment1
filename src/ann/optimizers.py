@@ -2,6 +2,7 @@
 Optimization Algorithms
 Implements: SGD, Momentum, Adam, Nadam, etc.
 """
+
 import numpy as np 
 
 def get_optimizer(opt_name , lr):
@@ -22,3 +23,15 @@ class momentum:
     def __init__(self , lr):
         self.lr = lr 
         self.gamma = 0.09 
+
+class nag:
+    pass
+
+class rmsprop:
+    pass
+
+class adam:
+    pass
+
+class nadam:
+    pass
