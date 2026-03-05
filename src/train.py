@@ -75,8 +75,9 @@ wb_config = {
     'method': 'bayes' , 
     'metric': {'name': 'val_accuracy' , 'goal': 'maximize'} , 
     'parameters': {
+        'epochs': {'values': [5 , 10 , 15]},
         'learning_rate': {'values': [0.001 , 0.005 , 0.01 , 0.05 , 0.1 , 0.5]} , 
-        'optimizer': {'values': ['sgd']},
+        'optimizer': {'values': ['sgd' , 'momentum' , 'nag' , 'rmsprop' , 'adam' , 'nadam']},
         'batch_size': {'values': [8 , 16 , 32 , 64 , 128]},
         'weight_init': {'values': ['random' , 'xavier' , 'zeroes']}, 
         'activation': {'values': ['sigmoid' , 'tanh' , 'relu']},
@@ -93,6 +94,7 @@ def hyperparameter_sweep():
     args = parse_arguments()
     parse_args_error(args)
 
+    args.epochs = config.epochs 
     args.learning_rate = config.learning_rate 
     args.optimizer = config.optimizer 
     args.batch_size = config.batch_size 
@@ -158,5 +160,5 @@ def main():
 
 if __name__ == '__main__':
     # sweep_id = wandb.sweep(wb_config , project="DA6401_Assignment1")
-    # wandb.agent(sweep_id , hyperparameter_sweep , count=100)
+    # wandb.agent(sweep_id , hyperparameter_sweep , count=200)
     main()

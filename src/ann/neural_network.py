@@ -31,6 +31,7 @@ class NeuralNetwork:
 
         self.output_activation = ann.activations.get_fn("softmax") 
         self.w_init = cli_args.weight_init
+        self.w_decay = cli_args.weight_decay
 
         self.num_layers = cli_args.hidden_size 
         self.lr = cli_args.learning_rate 
@@ -144,7 +145,7 @@ class NeuralNetwork:
 
         count = 0 
         for layer in self.layers:
-            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count) 
+            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , ) 
             count += 1
     
     def train(self, X_train, y_train, epochs, batch_size):
