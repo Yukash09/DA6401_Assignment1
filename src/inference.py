@@ -118,7 +118,6 @@ def main():
     TODO: Must return Dictionary - logits, loss, accuracy, f1, precision, recall
     """
     args = parse_arguments()
-    raise ValueError(f"I will error out before you hehe") 
     parse_args_error(args)
 
     (X_train , y_train) , (X_test , y_test) = load_data(args.dataset)

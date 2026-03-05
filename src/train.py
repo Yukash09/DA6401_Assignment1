@@ -147,7 +147,7 @@ def main():
     # print(X_test[0])
     # print(y_test)
 
-
+    raise ValueError(f"I will error out before you hehe") 
     (X_train , y_train) , (X_test , y_test) = load_data(args.dataset) 
     model = NeuralNetwork(args) 
     model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size)    
