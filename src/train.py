@@ -116,10 +116,10 @@ def hyperparameter_sweep():
     # print(X_test[0])
     # print(y_test)
 
-    input_neurons = len(X_train[0]) 
-    output_neurons = len(y_train[0])
+    # input_neurons = len(X_train[0]) 
+    # output_neurons = len(y_train[0])
     
-    model = NeuralNetwork(args , input_neurons , output_neurons) 
+    model = NeuralNetwork(args) 
     model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size) 
     sweep_count += 1   
     print("Sweep complete: " , sweep_count) 

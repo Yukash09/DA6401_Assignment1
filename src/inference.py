@@ -122,9 +122,9 @@ def main():
     (X_train , y_train) , (X_test , y_test) = load_data(args.dataset)
     batch_size = args.batch_size
 
-    input_neurons = len(X_test[0])
-    output_neurons = len(y_test[0])
-    model = NeuralNetwork(args , input_neurons , output_neurons , inference=True)
+    # input_neurons = len(X_test[0])
+    # output_neurons = len(y_test[0])
+    model = NeuralNetwork(args)
 
     model_data = load_model(args.model_path)
     model.load(model_data)
