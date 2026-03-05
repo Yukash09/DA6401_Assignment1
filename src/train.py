@@ -155,6 +155,6 @@ def main():
 
 
 if __name__ == '__main__':
-    sweep_id = wandb.sweep(wb_config , project="DA6401_Assignment1")
-    wandb.agent(sweep_id , hyperparameter_sweep , count=100)
-    # main()
+    # sweep_id = wandb.sweep(wb_config , project="DA6401_Assignment1")
+    # wandb.agent(sweep_id , hyperparameter_sweep , count=100)
+    main()
