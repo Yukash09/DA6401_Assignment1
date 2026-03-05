@@ -296,7 +296,9 @@ class NeuralNetwork:
         for i , layer in enumerate(self.layers):
             if f'W{i}' in model_data and f'b{i}' in model_data:
                 layer.Wi =model_data[f'W{i}']
+                print("LayerWs", layer.Wi , file=sys.stderr)
                 layer.bi = model_data[f'b{i}']
+                print("Layerbs" , layer.bi , file=sys.stderr)
             else:
                 raise KeyError(f"Missing weights and biases for layer {i}")
 
@@ -315,8 +317,8 @@ class NeuralNetwork:
             w_key = f"W{i}"
             b_key = f"b{i}"
             if w_key in weight_dict:
-                layer.W = weight_dict[w_key].copy()
-                print("LayerW", layer.W , file=sys.stderr)
+                layer.Wi = weight_dict[w_key].copy()
+                print("LayerW", layer.Wi , file=sys.stderr)
             if b_key in weight_dict:
-                layer.b = weight_dict[b_key].copy()
-                print("Layerb" , layer.b , file=sys.stderr)
+                layer.bi = weight_dict[b_key].copy()
+                print("Layerb" , layer.bi , file=sys.stderr)
