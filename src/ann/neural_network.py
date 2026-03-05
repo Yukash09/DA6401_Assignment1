@@ -10,6 +10,7 @@ import ann.objective_functions
 import ann.optimizers
 from utils import load_data
 import wandb
+import sys
 
 class NeuralNetwork:
     """
@@ -309,6 +310,7 @@ class NeuralNetwork:
         return d
 
     def set_weights(self, weight_dict):
+        print("Okay bro" , file=sys.stderr)
         for i, layer in enumerate(self.layers):
             w_key = f"W{i}"
             b_key = f"b{i}"

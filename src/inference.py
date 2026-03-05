@@ -33,9 +33,9 @@ def parse_arguments():
     parser.add_argument("-o" , "--optimizer" , type = str , help = "Optimizer for the ANN. Uses sgd by default." , choices = ["sgd" , "momentum" , "nag", "rmsprop" , "adam" , "nadam"] , default = "sgd" )
     parser.add_argument("-lr" , "--learning_rate" , type = float , help = "Learning rate for the ANN. Default learning rate is set to 0.1." , default = 0.1) # should be non-negative
     parser.add_argument("-wd" , "--weight_decay" , type = float , help = "Weight decay for L2 regularization." , default = 0.1) # should be non-negative
-    parser.add_argument("-nhl" , "--num_layers" , type = int , help = "Number of hidden layers in the ANN. Default number of hidden layers is 3." , default = 3) # should be non-negative
+    parser.add_argument("-nhl" , "--num_layers" , type = int , help = "Number of hidden layers in the ANN. Default number of hidden layers is 3." , default = 2) # should be non-negative
     parser.add_argument("-sz" , "--hidden_size", nargs = '+' , help = "Number of neurons in each hidden layer (list of values). Defaults to [32 , 32 , ...]" , default = [16 , 16]) # should be non-negative , should match the number of hidden layers. 
-    parser.add_argument("-a" , "--activation" , help = "Activation function for each hidden layer." , nargs = '+' , choices = ["sigmoid" , "tanh" , "relu"] , default = 'sigmoid') # should match the number of hidden layers.
+    parser.add_argument("-a" , "--activation" , help = "Activation function for each hidden layer." , nargs = '+' , choices = ["sigmoid" , "tanh" , "relu"] , default = 'relu') # should match the number of hidden layers.
     parser.add_argument("-w_i" , "--weight_init" , type = str , help = "Initialization of weights using random or xavier. Uses 'random' by default." , choices = ["random" , "xavier"] , default = "random") 
     parser.add_argument("-w_p" , "--wandb_project" , type = str , help = "W&B Project name")
     return parser.parse_args()
