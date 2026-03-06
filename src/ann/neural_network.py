@@ -150,7 +150,7 @@ class NeuralNetwork:
 
         count = 0 
         for layer in self.layers:
-            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
+            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , 0) 
             count += 1
     
     def train(self, X_train, y_train, epochs, batch_size):
@@ -251,8 +251,8 @@ class NeuralNetwork:
         accuracy = np.mean(pred_labels == true_labels)
 
 
-        print("True label counts:", np.unique(true_labels, return_counts=True))
-        print("Predicted label counts:", np.unique(pred_labels, return_counts=True))
+        print("True label counts:", np.unique(true_labels, return_counts=True) , file=sys.stderr)
+        print("Predicted label counts:", np.unique(pred_labels, return_counts=True) , file=sys.stderr)
 
         precision = []
         recall = []
@@ -276,6 +276,7 @@ class NeuralNetwork:
         avg_precision = np.mean(precision)
         avg_recall = np.mean(recall)
         avg_f1 = np.mean(f1)
+        print("F1 score:" , avg_f1 , file=sys.stderr)
 
         return loss , accuracy , precision , recall , f1 , avg_recall , avg_precision , avg_f1 , logits
     
@@ -310,12 +311,13 @@ class NeuralNetwork:
     def get_weights(self):
         d = {}
         for i, layer in enumerate(self.layers):
-            d[f"W{i}"] = layer.W.copy()
-            d[f"b{i}"] = layer.b.copy()
+            print(f"Okay bro{i}" , file=sys.stderr)
+            d[f"W{i}"] = layer.Wi.copy()
+            d[f"b{i}"] = layer.bi.copy()
         return d
 
     def set_weights(self, weight_dict):
-        print("Okay bro" , file=sys.stderr)
+
         for i, layer in enumerate(self.layers):
             w_key = f"W{i}"
             b_key = f"b{i}"
