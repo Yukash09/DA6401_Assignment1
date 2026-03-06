@@ -55,13 +55,13 @@ def parse_args_error(args):
         raise ValueError(f"Mismatch between hidden_size list size {len(args.hidden_size)} and Number of layers {args.num_layers}")
     
     if args.epochs <= 0:
-        raise ValueError(f"Number of epochs must be positive")
+        raise ValueError("Number of epochs must be positive")
     
     if args.batch_size <= 0:
-        raise ValueError(f"Batch size must be positive")
+        raise ValueError("Batch size must be positive")
     
     if args.learning_rate <= 0:
-        raise ValueError(f"Learning Rate should be positive")
+        raise ValueError("Learning Rate should be positive")
 
 def load_model(model_path):
     """
@@ -74,7 +74,7 @@ def load_model(model_path):
         return loaded_data
 
     except FileNotFoundError:
-        print(f"Could not find the model file")
+        print("Could not find the model file")
     
     except Exception as e:
         print(f"Exception occured while loading the model: {e}")
@@ -121,7 +121,7 @@ def main():
     parse_args_error(args)
 
     (X_train , y_train) , (X_test , y_test) = load_data(args.dataset)
-    batch_size = args.batch_size
+    _batch_size = args.batch_size
 
     # input_neurons = len(X_test[0])
     # output_neurons = len(y_test[0])
