@@ -41,8 +41,8 @@ def parse_arguments():
     parser.add_argument("-sz" , "--hidden_size", nargs = '+' , help = "Number of neurons in each hidden layer (list of values). Defaults to [32 , 32 , ...]" , default = [128 , 128]) # should be non-negative , should match the number of hidden layers. 
     parser.add_argument("-a" , "--activation" , help = "Activation function for each hidden layer." , type = str  , choices = ["sigmoid" , "tanh" , "relu"] , default = 'relu') # should match the number of hidden layers.
     parser.add_argument("-w_i" , "--weight_init" , type = str , help = "Initialization of weights using random or xavier. Uses 'random' by default." , choices = ["random" , "xavier"] , default = "xavier") 
-    parser.add_argument("-m" , "--model_path" , type = str , help = "Path to save model. Saves in the current directory by default." , default = "./models/model.npy")
-    parser.add_argument("-w_p" , "--wandb_project" , type = str , help = "W&B Project name")
+    #  parser.add_argument("-m" , "--model_path" , type = str , help = "Path to save model." , default = "./models/model.npy")
+    # parser.add_argument("-w_p" , "--wandb_project" , type = str , help = "W&B Project name")
     return parser.parse_args()
 
 def parse_args_error(args):

@@ -45,7 +45,7 @@ class NeuralNetwork:
         self.layers = [] 
         self.act_fns = []
         # if cli_args.model_path is not None:
-        self.model_path = cli_args.model_path
+        self.model_path = "./models/train_model.npy"
 
         prev_layer = input_neurons 
         count = 0
