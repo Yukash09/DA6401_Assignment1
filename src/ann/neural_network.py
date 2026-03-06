@@ -44,8 +44,8 @@ class NeuralNetwork:
 
         self.layers = [] 
         self.act_fns = []
-        if cli_args.model_path is not None:
-            self.model_path = cli_args.model_path
+        # if cli_args.model_path is not None:
+        #     self.model_path = cli_args.model_path
 
         prev_layer = input_neurons 
         count = 0
@@ -152,7 +152,7 @@ class NeuralNetwork:
 
         count = 0 
         for layer in self.layers:
-            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , 0) 
+            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
             count += 1
     
     def train(self, X_train, y_train, epochs, batch_size):
