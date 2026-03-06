@@ -34,7 +34,7 @@ def parse_arguments():
     parser.add_argument("-e" , "--epochs" , type = int , help = "Number of training epochs." , default = 15) # should be non-negative
     parser.add_argument("-b" , "--batch_size" , type = int , help = "Mini-batch size." , default = 64) # should be non-negative
     parser.add_argument("-l" , "--loss" , type = str , help = "Loss function for the ANN. Uses cross_entropy by default." , choices = ["mse" , "cross_entropy"] , default = "cross_entropy")
-    parser.add_argument("-o" , "--optimizer" , type = str , help = "Optimizer for the ANN. Uses sgd by default." , choices = ["sgd" , "momentum" , "nag", "rmsprop"] , default = "sgd" )
+    parser.add_argument("-o" , "--optimizer" , type = str , help = "Optimizer for the ANN. Uses sgd by default." , choices = ["sgd" , "momentum" , "nag", "rmsprop"] , default = "rmsprop" )
     parser.add_argument("-lr" , "--learning_rate" , type = float , help = "Learning rate for the ANN. Default learning rate is set to 0.1." , default = 0.001) # should be non-negative
     parser.add_argument("-wd" , "--weight_decay" , type = float , help = "Weight decay for L2 regularization." , default = 0.0005) # should be non-negative
     parser.add_argument("-nhl" , "--num_layers" , type = int , help = "Number of hidden layers in the ANN. Default number of hidden layers is 3." , default = 2) # should be non-negative
@@ -73,11 +73,11 @@ def parse_args_error(args):
 
 wb_config = {
     'method': 'bayes' , 
-    'metric': {'name': 'val_accuracy' , 'goal': 'maximize'} , 
+    'metric': {'name': 'val_avg_f1' , 'goal': 'maximize'} , 
     'parameters': {
         'epochs': {'values': [5 , 10 , 15 , 25 , 30 , 40]},
         'learning_rate': {'values': [0.001 , 0.005 , 0.01 , 0.05 , 0.1 , 0.5]} , 
-        'optimizer': {'values': ['sgd' , 'momentum' , 'nag' , 'rmsprop' , 'adam' , 'nadam']},
+        'optimizer': {'values': ['sgd' , 'momentum' , 'nag' , 'rmsprop']},
         'batch_size': {'values': [8 , 16 , 32 , 64 , 128 , 256]},
         'weight_init': {'values': ['random' , 'xavier' , 'zeroes']}, 
         'activation': {'values': ['sigmoid' , 'tanh' , 'relu']},
@@ -102,9 +102,7 @@ def hyperparameter_sweep():
     args.num_layers = config.num_layers 
     args.loss = config.loss
     args.hidden_size = [config.hidden_size]*config.num_layers
-    args.activation = [config.activation]*config.num_layers 
-    args.model_path = f"./models/sweep{sweep_count}.npz"
-    args.epochs = 15
+    args.activation = config.activation
 
     (X_train , y_train) , (X_test , y_test) = load_data(args.dataset) 
 
@@ -134,6 +132,7 @@ def hyperparameter_sweep():
     })
     sweep_count += 1   
     print("Sweep complete: " , sweep_count) 
+    model.model_path = f"./models/sweep{sweep_count}.npz"
     model.save()
     wandb.finish()
 
@@ -163,7 +162,7 @@ def main():
     model = NeuralNetwork(args) 
     model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size)    
     print("Training complete!")
-    # model.save()
+    model.save()
 
 
 if __name__ == '__main__':

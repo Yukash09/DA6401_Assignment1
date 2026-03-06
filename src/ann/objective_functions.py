@@ -18,7 +18,7 @@ class mse:
         mse_total = np.mean(arr1)
         return mse_total
     
-    def derivative(self , y_pred , y_ground):
+    def derivative(self , y_pred , y_ground , batch_size):
         diff = y_pred - y_ground 
         # print("Inside MSE - len(diff[0]) = " , len(diff[0]))
         mse_dt = 2*diff / (len(diff[0]))
