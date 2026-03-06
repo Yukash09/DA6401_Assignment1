@@ -6,7 +6,7 @@ Evaluate trained models on test sets
 import argparse
 from utils import load_data
 from ann import NeuralNetwork
-import sys
+# import sys
 import numpy as np
 
 def parse_arguments():

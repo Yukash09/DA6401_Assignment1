@@ -225,30 +225,31 @@ class NeuralNetwork:
             y_true_conf = np.argmax(y_valid , axis=1).flatten().tolist()
             y_pred_conf = self.prediction((self.output_activation.evaluate(logits))).flatten().tolist()
 
-            # log_dict = {
-            #     "epoch": epoch,
-            #     "train_loss": loss_epoch,
-            #     "train_accuracy": total_accuracy,
-            #     "val_loss": validation_loss,
-            #     "val_accuracy": validation_accuracy,
-            #     "val_avg_precision": avg_precision,
-            #     "val_avg_f1": avg_f1 ,
-            #     "val_avg_recall": avg_recall,
-            #     "confusion_matrix": wandb.plot.confusion_matrix(
-            #         probs=None,
-            #         y_true = y_true_conf,
-            #         preds = y_pred_conf,
-            #         class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"]
-            #     ),
-            #     "gradient_norms": np.linalg.norm(grad_w[len(self.layers) - 1]),
-            #     "dead_neuron": wandb.Histogram(self.layers[0].hi.flatten()),
-            #     "neuron_grad0": np.mean(grad_w[len(self.layers)-1][0][:]),
-            #     "neuron_grad1": grad_w[len(self.layers)-1][1 , :],
-            #     "neuron_grad2": grad_w[len(self.layers)-1][2 , :],
-            #     "neuron_grad3": grad_w[len(self.layers)-1][3 , :],
-            #     "neuron_grad4": grad_w[len(self.layers)-1][4 , :],
+            log_dict = {
+                "epoch": epoch,
+                "train_loss": loss_epoch,
+                "train_accuracy": total_accuracy,
+                "val_loss": validation_loss,
+                "val_accuracy": validation_accuracy,
+                "val_avg_precision": avg_precision,
+                "val_avg_f1": avg_f1 ,
+                "val_avg_recall": avg_recall,
+                "confusion_matrix": wandb.plot.confusion_matrix(
+                    probs=None,
+                    y_true = y_true_conf,
+                    preds = y_pred_conf,
+                    class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"]
+                ),
+                "gradient_norms": np.linalg.norm(grad_w[len(self.layers) - 1]),
+                "dead_neuron": wandb.Histogram(self.layers[0].hi.flatten()),
+                "neuron_grad0": np.mean(grad_w[len(self.layers)-1][0][:]),
+                "neuron_grad1": grad_w[len(self.layers)-1][1 , :],
+                "neuron_grad2": grad_w[len(self.layers)-1][2 , :],
+                "neuron_grad3": grad_w[len(self.layers)-1][3 , :],
+                "neuron_grad4": grad_w[len(self.layers)-1][4 , :],
                 
-            # }
+            }
+            wandb.log(log_dict)
             # v = (grad_w[len(self.layers)-1][0][:])
 
         
@@ -297,7 +298,7 @@ class NeuralNetwork:
             true_positive = np.sum((pred_labels == label) & (true_labels == label)) 
             false_positive = np.sum((pred_labels == label) & (~(true_labels == label)))
             false_negative = np.sum((~(pred_labels == label)) & (true_labels == label))
-            true_negative = np.sum((~(pred_labels == label)) & (~(true_labels == label)))
+            _true_negative = np.sum((~(pred_labels == label)) & (~(true_labels == label)))
 
             label_precision = true_positive / (true_positive + false_positive + 1e-14)
             label_recall = true_positive / (true_positive + false_negative + 1e-14)
@@ -329,7 +330,7 @@ class NeuralNetwork:
         print(f"Model saved successfully to {self.model_path}")
 
     def load(self , model_data):
-        count = 0 
+        _count = 0 
         if isinstance(model_data , np.ndarray) and model_data.shape == ():
             model_data = model_data.item()
         for i , layer in enumerate(self.layers):

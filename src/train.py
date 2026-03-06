@@ -6,7 +6,7 @@ Entry point for training neural networks with command-line arguments
 import argparse
 from ann import NeuralNetwork
 from utils import load_data
-import numpy as np
+# import numpy as np
 import wandb
 
 def parse_arguments():
@@ -62,13 +62,13 @@ def parse_args_error(args):
         raise ValueError(f"Mismatch between hidden_size list size {len(args.hidden_size)} and Number of layers {args.num_layers}")
     
     if args.epochs <= 0:
-        raise ValueError(f"Number of epochs must be positive")
+        raise ValueError("Number of epochs must be positive")
     
     if args.batch_size <= 0:
-        raise ValueError(f"Batch size must be positive")
+        raise ValueError("Batch size must be positive")
     
     if args.learning_rate <= 0:
-        raise ValueError(f"Learning Rate should be positive")
+        raise ValueError("Learning Rate should be positive")
 
 
 wb_config = {
@@ -89,7 +89,7 @@ wb_config = {
 sweep_count = 0 
 def hyperparameter_sweep():
     global sweep_count
-    sweep_run = wandb.init(project="DA6401_Assignment1")
+    _sweep_run = wandb.init(project="DA6401_Assignment1")
     config = wandb.config
     args = parse_arguments()
     parse_args_error(args)
