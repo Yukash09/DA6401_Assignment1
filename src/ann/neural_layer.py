@@ -2,6 +2,7 @@
 Neural Layer Implementation
 Handles weight initialization, forward pass, and gradient computation
 """
+import sys
 import numpy as np 
 
 class Layer:
@@ -24,11 +25,11 @@ class Layer:
         self.hi = [[]]
 
     def print(self):
-        print("Layer size:" , self.layer_size , "Prev Layer size:" , self.layer_size_prev)
-        print("Weights:" , self.Wi)
-        print("Biases:" , self.bi)
-        print("Pre-activation:" , self.ai)
-        print("Post activation: hi dimensions" , len(self.hi) , len((self.hi)[0]))  
+        print("Layer size:" , self.layer_size , "Prev Layer size:" , self.layer_size_prev , file=sys.stderr)
+        print("Weights:" , np.shape(self.Wi) , self.Wi , file=sys.stderr)
+        print("Biases:" , np.shape(self.bi) , self.bi , sys.stderr)
+        print("Pre-activation:" , self.ai , sys.stderr)
+        print("Post activation: hi dimensions" , len(self.hi) , len((self.hi)[0]) , file=sys.stderr)  
         print(self.hi)
 
     # def forward(self , h_prev , is_last_layer):

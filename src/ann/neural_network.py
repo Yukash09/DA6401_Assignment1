@@ -79,12 +79,13 @@ class NeuralNetwork:
         h_prev = (np.transpose(X)) 
         count = 0 
         print(f"Input layer: sizes:" , np.shape(h_prev) , file = sys.stderr)
-        print(h_prev)
+
+        # print(h_prev)
 
         for hidden_layer in self.layers:
             if count >= len(self.layers) - 1: # Stopping before hand for logits 
                 break
-            # hidden_layer.print()
+            hidden_layer.print()
             # post_activation = hidden_layer.forward(hprev , False) 
             # hidden_layer.print()
             # hprev = post_activation 
@@ -239,6 +240,7 @@ class NeuralNetwork:
                     preds = y_pred_conf,
                     class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"]
                 ),
+                "gradient_norms": grad_w[len(self.layers) - 1]
                 
             }
 
