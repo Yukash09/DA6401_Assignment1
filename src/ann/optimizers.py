@@ -92,7 +92,7 @@ class adam:
     def __init__(self , lr , num_layers):
         self.lr = lr 
         self.beta1 = 0.9 
-        self.beta2 = 0.99 
+        self.beta2 = 0.999 
         self.eps = 1e-8 
         self.num_layers = num_layers 
         self.mw_prev = [None] * num_layers 
@@ -125,7 +125,7 @@ class nadam:
     def __init__(self , lr , num_layers):
         self.lr = lr 
         self.beta1 = 0.9 
-        self.beta2 = 0.99
+        self.beta2 = 0.999
         self.eps = 1e-8 
         self.num_layers = num_layers
         self.mw_prev = [None] * num_layers 

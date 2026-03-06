@@ -115,8 +115,9 @@ class NeuralNetwork:
         """
 
         batch_size = len(y_true)
-        loss_derivative = self.loss_fn.derivative(y_pred , y_true) 
-        error_signal = self.output_activation.derivative(y_pred , loss_derivative)
+        # loss_derivative = self.loss_fn.derivative(y_pred , y_true) 
+        # error_signal = self.output_activation.derivative(y_pred , loss_derivative)
+        error_signal = self.loss_fn.derivative(y_ground = y_true , y_pred = y_pred , batch_size = batch_size)  #(For cross entropy - its softmax included , and for mse its identity)
 
         # last_layer = self.layers[-1]
         grad_ai = np.transpose(error_signal)

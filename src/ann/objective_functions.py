@@ -33,12 +33,12 @@ class cross_entropy:
         result = np.mean(cross_entropy_total)
         return result 
 
-    # def derivative(self , y_pred , y_ground , batch_size):
-    #     result = (y_pred - y_ground)
-    #     return result 
-
-    def derivative(self , y_pred , y_ground):
-        epsilon = 1e-14 
-        y_pred_clipped = np.clip(y_pred , epsilon , 1 - epsilon)
-        result = -(y_ground / y_pred_clipped)
+    def derivative(self , y_pred , y_ground , batch_size):
+        result = (y_pred - y_ground)
         return result 
+
+    # def derivative(self , y_pred , y_ground):
+    #     epsilon = 1e-14 
+    #     y_pred_clipped = np.clip(y_pred , epsilon , 1 - epsilon)
+    #     result = -(y_ground / y_pred_clipped)
+    #     return result 
