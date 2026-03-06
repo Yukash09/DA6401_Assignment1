@@ -45,7 +45,7 @@ class NeuralNetwork:
         self.layers : list[ann.Layer] = [] 
         self.act_fns = []
         # if cli_args.model_path is not None:
-        self.model_path = "./models/train_model.npy"
+        self.model_path = "./src/best_model.npy"
 
         prev_layer = input_neurons 
         count = 0
@@ -78,24 +78,24 @@ class NeuralNetwork:
 
         h_prev = (np.transpose(X)) 
         count = 0 
-        print("Input layer: sizes:" , np.shape(h_prev) , file = sys.stderr)
+        # print("Input layer: sizes:" , np.shape(h_prev) , file = sys.stderr)
 
         # print(h_prev)
 
         for hidden_layer in self.layers:
             if count >= len(self.layers) - 1: # Stopping before hand for logits 
                 break
-            hidden_layer.print()
+            # hidden_layer.print()
             # post_activation = hidden_layer.forward(hprev , False) 
             # hidden_layer.print()
             # hprev = post_activation 
-            ai = hidden_layer.pre_activation(h_prev)
+            _ai = hidden_layer.pre_activation(h_prev)
             act_fn = self.act_fns[count]
             hi = hidden_layer.post_activation(act_fn) 
             h_prev = hi 
-            print(ai , hi)
+            # print(ai , hi)
             count += 1 
-            print(f"Not erroring at {count}" , file=sys.stderr)
+            # print(f"Not erroring at {count}" , file=sys.stderr)
         
             # print("Layer" , count)
             # print(hprev)
