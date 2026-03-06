@@ -36,21 +36,21 @@ class NeuralNetwork:
             self.output_activation = ann.activations.get_fn("softmax") 
         self.w_init = cli_args.weight_init
         self.w_decay = cli_args.weight_decay
-
-        self.num_layers = cli_args.hidden_size 
+        self.num_layers = cli_args.num_layers
+        self.hidden_size = cli_args.hidden_size 
         self.cli_fns = [cli_args.activation] * cli_args.num_layers
         self.lr = cli_args.learning_rate 
-        self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr  , self.num_layers)
+        self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr  , self.num_layers + 1)
 
         self.layers = [] 
         self.act_fns = []
         # if cli_args.model_path is not None:
-        #     self.model_path = cli_args.model_path
+        self.model_path = cli_args.model_path
 
         prev_layer = input_neurons 
         count = 0
 
-        for siz in self.num_layers:
+        for siz in self.hidden_size:
             layer_act_fn = ann.activations.get_fn(self.cli_fns[count])
             self.act_fns.append(layer_act_fn)
             new_layer = ann.neural_layer.Layer(self.w_init , int(siz) , prev_layer , layer_act_fn)
@@ -99,7 +99,7 @@ class NeuralNetwork:
         logits = np.transpose(self.layers[count].pre_activation(h_prev))
         #  output = self.layer[count].forward(hprev , False)
         #  print(np.sum(hprev , axis=1 , keepdims=True))
-        print("Only Forward?" , logits , file=sys.stderr)
+        # print("Only Forward?" , logits , file=sys.stderr)
         return logits
     
     def backward(self, y_true, y_pred):
@@ -300,7 +300,7 @@ class NeuralNetwork:
         return loss , accuracy , precision , recall , f1 , avg_recall , avg_precision , avg_f1 , logits
     
     def prediction(self , y_pred):
-        print("and Only Predict?" , y_pred , file=sys.stderr)
+        # print("and Only Predict?" , y_pred , file=sys.stderr)
         return np.argmax(y_pred , axis = 1)
     
     def save(self):
@@ -337,7 +337,7 @@ class NeuralNetwork:
     def set_weights(self, weight_dict):
 
         for i, layer in enumerate(self.layers):
-            print(f"Okay bro{i}" , file=sys.stderr)
+            # print(f"Okay bro{i}" , file=sys.stderr)
             w_key = f"W{i}"
             b_key = f"b{i}"
             if w_key in weight_dict:
