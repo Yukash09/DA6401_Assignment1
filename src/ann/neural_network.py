@@ -157,7 +157,7 @@ class NeuralNetwork:
 
         count = len(self.layers) - 1 
         for layer in self.layers:
-            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
+            self.optimizer.update_params(layer.Wi , layer._bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
             count -= 1
     
     def train(self, X_train, y_train, epochs, batch_size):
@@ -322,7 +322,7 @@ class NeuralNetwork:
         wb = {}
         for i , layer in enumerate(self.layers):
             wb[f'W{i}'] = layer.Wi 
-            wb[f'b{i}'] = layer.bi
+            wb[f'b{i}'] = layer._bi
 
         np.save(self.model_path , wb)
         print(f"Model saved successfully to {self.model_path}")
@@ -335,7 +335,7 @@ class NeuralNetwork:
             if f'W{i}' in model_data and f'b{i}' in model_data:
                 layer.Wi =model_data[f'W{i}']
                 # print("LayerWs", layer.Wi , file=sys.stderr)
-                layer.bi = model_data[f'b{i}']
+                layer._bi = model_data[f'b{i}']
                 # print("Layerbs" , layer.bi , file=sys.stderr)
             else:
                 raise KeyError(f"Missing weights and biases for layer {i}")
@@ -347,7 +347,7 @@ class NeuralNetwork:
         # self.grad_b.reverse()
         for i, layer in enumerate(self.layers):
             d[f"W{i}"] = layer.Wi.copy()
-            d[f"b{i}"] = layer.bi.copy()
+            d[f"b{i}"] = layer._bi.copy()
         return d
 
     def set_weights(self, weight_dict):
@@ -360,5 +360,5 @@ class NeuralNetwork:
                 layer.Wi = weight_dict[w_key].copy()
                 # print("LayerW", layer.Wi , file=sys.stderr)
             if b_key in weight_dict:
-                layer.bi = weight_dict[b_key].copy()
+                layer._bi = weight_dict[b_key].copy()
                 # print("Layerb" , layer.bi , file=sys.stderr)
