@@ -240,7 +240,13 @@ class NeuralNetwork:
                     preds = y_pred_conf,
                     class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"]
                 ),
-                "gradient_norms": grad_w[len(self.layers) - 1]
+                "gradient_norms": np.linalg.norm(grad_w[len(self.layers) - 1]),
+                "dead_neuron": wandb.Histogram(self.layers[0].hi.flatten()),
+                "neuron_grad0": grad_w[len(self.layers)-1],
+                "neuron_grad1": grad_w[len(self.layers)-1],
+                "neuron_grad2": grad_w[len(self.layers)-1],
+                "neuron_grad3": grad_w[len(self.layers)-1],
+                "neuron_grad4": grad_w[len(self.layers)-1],
                 
             }
 

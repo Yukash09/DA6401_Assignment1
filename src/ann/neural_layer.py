@@ -18,11 +18,16 @@ class Layer:
             self.Wi = np.zeros((Li , Lprev))
         else: # Should be caught in cli_args but yeah
             raise ValueError("Invalid argument for weight_init")
-        self.bi = np.zeros((Li , 1)) # In numpy 1 + arr is possible , so biases automatically gets extended for all inputs
+        self._bi = np.zeros((Li , 1)) # In numpy 1 + arr is possible , so biases automatically gets extended for all inputs
 
         # dummy initializations 
         self.ai = [[]]
         self.hi = [[]]
+
+    @property
+    def bi(self):
+        return np.transpose(self._bi)
+    
 
     def print(self):
         print("Layer size:" , self.layer_size , "Prev Layer size:" , self.layer_size_prev , file=sys.stderr)
@@ -43,7 +48,7 @@ class Layer:
     def pre_activation(self , h_prev):
         # a_i(x) = b_i + W_i * (h_i-1(x))^T , but it seems like this is complicated and hard to visualize with multiple inputs. Inputs are indexed by rows and h_i-1(x) is indexed by columns 
         self.h_prev = h_prev 
-        self.ai = np.dot(self.Wi , self.h_prev) + self.bi 
+        self.ai = np.dot(self.Wi , self.h_prev) + self._bi 
         return self.ai 
     
     def post_activation(self , act_fn):
