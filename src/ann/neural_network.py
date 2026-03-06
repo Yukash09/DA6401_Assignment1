@@ -78,8 +78,8 @@ class NeuralNetwork:
 
         h_prev = (np.transpose(X)) 
         count = 0 
-        # print("Input layer:")
-        # print(hprev)
+        print(f"Input layer: sizes:" , np.shape(h_prev) , file = sys.stderr)
+        print(h_prev)
 
         for hidden_layer in self.layers:
             if count >= len(self.layers) - 1: # Stopping before hand for logits 
@@ -239,7 +239,10 @@ class NeuralNetwork:
                     preds = y_pred_conf,
                     class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"]
                 ),
+                
             }
+
+        
             # wandb.log({
             #     "epoch": epoch,
             #     "train_loss": loss_epoch,
