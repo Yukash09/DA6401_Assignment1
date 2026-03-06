@@ -99,6 +99,42 @@ class NeuralNetwork:
         #  output = self.layer[count].forward(hprev , False)
         #  print(np.sum(hprev , axis=1 , keepdims=True))
         print("Only Forward?" , logits , file=sys.stderr)
+        print(f"Logits:{len(logits)} , {len(logits[0])}" , logits)
+        y_pred = self.output_activation.evaluate(logits)
+        print(f"ypred:{len(y_pred)} , {len(y_pred[0])}" , y_pred)
+        loss = self.loss_fn.evaluate(y_pred , y)
+
+        pred_labels = self.prediction(y_pred)
+        true_labels = np.argmax(y , axis = 1)
+        accuracy = np.mean(pred_labels == true_labels)
+
+
+        print("True label counts:", np.unique(true_labels, return_counts=True) , file=sys.stderr)
+        print("Predicted label counts:", np.unique(pred_labels, return_counts=True) , file=sys.stderr)
+
+        precision = []
+        recall = []
+        f1 = []
+
+        for label in range(y.shape[1]):
+            true_positive = np.sum((pred_labels == label) & (true_labels == label)) 
+            false_positive = np.sum((pred_labels == label) & (~(true_labels == label)))
+            false_negative = np.sum((~(pred_labels == label)) & (true_labels == label))
+            true_negative = np.sum((~(pred_labels == label)) & (~(true_labels == label)))
+
+            label_precision = true_positive / (true_positive + false_positive + 1e-14)
+            label_recall = true_positive / (true_positive + false_negative + 1e-14)
+            label_f1 = 0 if (label_recall + label_precision == 0) else (2 * (label_precision * label_recall))/(label_recall + label_precision)
+
+            precision.append(label_precision)
+            recall.append(label_recall)
+            f1.append(label_f1)
+
+        
+        avg_precision = np.mean(precision)
+        avg_recall = np.mean(recall)
+        avg_f1 = np.mean(f1)
+        print("F1 score:" , avg_f1 , file=sys.stderr)
         return logits
     
     def backward(self, y_true, y_pred):
@@ -304,7 +340,6 @@ class NeuralNetwork:
     
     def save(self):
         wb = {}
-
         for i , layer in enumerate(self.layers):
             wb[f'W{i}'] = layer.Wi 
             wb[f'b{i}'] = layer.bi

@@ -124,6 +124,14 @@ def hyperparameter_sweep():
     
     model = NeuralNetwork(args) 
     model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size) 
+
+    train_loss , train_accuracy , *_ = model.evaluate(X_train , y_train)
+    test_loss , test_accuracy , *_ = model.evaluate(X_test , y_test)
+
+    wandb.log({
+        "sweep_train_accuracy": train_loss ,
+        "sweep_test_accuracy": test_accuracy
+    })
     sweep_count += 1   
     print("Sweep complete: " , sweep_count) 
     model.save()
