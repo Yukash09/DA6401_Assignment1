@@ -88,11 +88,14 @@ class NeuralNetwork:
             # post_activation = hidden_layer.forward(hprev , False) 
             # hidden_layer.print()
             # hprev = post_activation 
-            hidden_layer.pre_activation(h_prev)
+            ai = hidden_layer.pre_activation(h_prev)
             act_fn = self.act_fns[count]
             hi = hidden_layer.post_activation(act_fn) 
             h_prev = hi 
+            print(ai , hi)
             count += 1 
+            print(f"Not erroring at {count}" , file=sys.stderr)
+        
             # print("Layer" , count)
             # print(hprev)
 
@@ -329,7 +332,8 @@ class NeuralNetwork:
         print(f"Model parameters loaded successfully")
 
     def get_weights(self):
-        d = {}
+        d = {}        # self.grad_w.reverse()
+        # self.grad_b.reverse()
         for i, layer in enumerate(self.layers):
             d[f"W{i}"] = layer.Wi.copy()
             d[f"b{i}"] = layer.bi.copy()
