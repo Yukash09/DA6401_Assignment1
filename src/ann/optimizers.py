@@ -38,7 +38,7 @@ class momentum:
         self.vb_prev = [None] * num_layers 
 
     def update_params(self , Wi , bi , dWi , dbi , layer , alpha = 0):
-        if self.v_prev[layer] is None:
+        if self.vw_prev[layer] is None:
             self.vw_prev[layer] = np.zeros_like(Wi) 
             self.vb_prev[layer] = np.zeros_like(bi)
     
