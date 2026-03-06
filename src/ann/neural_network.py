@@ -78,7 +78,7 @@ class NeuralNetwork:
 
         h_prev = (np.transpose(X)) 
         count = 0 
-        print(f"Input layer: sizes:" , np.shape(h_prev) , file = sys.stderr)
+        print("Input layer: sizes:" , np.shape(h_prev) , file = sys.stderr)
 
         # print(h_prev)
 
@@ -125,7 +125,7 @@ class NeuralNetwork:
 
         # last_layer = self.layers[-1]
         grad_ai = np.transpose(error_signal)
-        self.grad_w = []
+        self.grad_w : list[np.ndarray[np.ndarray[np.float32]]] = []
         self.grad_b = []
 
         count = len(self.layers) - 1 
@@ -187,7 +187,7 @@ class NeuralNetwork:
             shuffle_indices = np.arange(total_inputs)
             np.random.shuffle(shuffle_indices)
             X_train , y_train = X_train[shuffle_indices] , y_train[shuffle_indices]
-
+            global grad_w , grad_b
             for batch in range(total_batches):
                 start_index = batch * batch_size 
                 end_index = min((batch + 1) * batch_size , total_inputs)
@@ -242,13 +242,14 @@ class NeuralNetwork:
                 ),
                 "gradient_norms": np.linalg.norm(grad_w[len(self.layers) - 1]),
                 "dead_neuron": wandb.Histogram(self.layers[0].hi.flatten()),
-                "neuron_grad0": grad_w[len(self.layers)-1],
-                "neuron_grad1": grad_w[len(self.layers)-1],
-                "neuron_grad2": grad_w[len(self.layers)-1],
-                "neuron_grad3": grad_w[len(self.layers)-1],
-                "neuron_grad4": grad_w[len(self.layers)-1],
+                "neuron_grad0": np.mean(grad_w[len(self.layers)-1][0][:]),
+                "neuron_grad1": grad_w[len(self.layers)-1][1 , :],
+                "neuron_grad2": grad_w[len(self.layers)-1][2 , :],
+                "neuron_grad3": grad_w[len(self.layers)-1][3 , :],
+                "neuron_grad4": grad_w[len(self.layers)-1][4 , :],
                 
             }
+            v = (grad_w[len(self.layers)-1][0][:])
 
         
             # wandb.log({
@@ -346,8 +347,8 @@ class NeuralNetwork:
         d = {}        # self.grad_w.reverse()
         # self.grad_b.reverse()
         for i, layer in enumerate(self.layers):
-            d[f"W{i}"] = layer._Wi.copy()
-            d[f"b{i}"] = layer._bi.copy()
+            d[f"W{i}"] = np.transpose(layer._Wi).copy()
+            d[f"b{i}"] = np.transpose(layer._bi).copy()
         return d
 
     def set_weights(self, weight_dict):
