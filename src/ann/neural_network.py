@@ -98,6 +98,7 @@ class NeuralNetwork:
         logits = np.transpose(self.layers[count].pre_activation(h_prev))
         #  output = self.layer[count].forward(hprev , False)
         #  print(np.sum(hprev , axis=1 , keepdims=True))
+        print("Only Forward?" , logits , file=sys.stderr)
         return logits
     
     def backward(self, y_true, y_pred):
@@ -217,6 +218,23 @@ class NeuralNetwork:
             validation_loss , validation_accuracy , precision , recall , f1 , avg_recall , avg_precision , avg_f1 , logits = self.evaluate(X_valid , y_valid) 
             y_true_conf = np.argmax(y_valid , axis=1).flatten().tolist()
             y_pred_conf = self.prediction((self.output_activation.evaluate(logits))).flatten().tolist()
+
+            log_dict = {
+                "epoch": epoch,
+                "train_loss": loss_epoch,
+                "train_accuracy": total_accuracy,
+                "val_loss": validation_loss,
+                "val_accuracy": validation_accuracy,
+                "val_avg_precision": avg_precision,
+                "val_avg_f1": avg_f1 ,
+                "val_avg_recall": avg_recall,
+                "confusion_matrix": wandb.plot.confusion_matrix(
+                    probs=None,
+                    y_true = y_true_conf,
+                    preds = y_pred_conf,
+                    class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"]
+                ),
+            }
             # wandb.log({
             #     "epoch": epoch,
             #     "train_loss": loss_epoch,
@@ -281,6 +299,7 @@ class NeuralNetwork:
         return loss , accuracy , precision , recall , f1 , avg_recall , avg_precision , avg_f1 , logits
     
     def prediction(self , y_pred):
+        print("and Only Predict?" , y_pred , file=sys.stderr)
         return np.argmax(y_pred , axis = 1)
     
     def save(self):
@@ -311,7 +330,6 @@ class NeuralNetwork:
     def get_weights(self):
         d = {}
         for i, layer in enumerate(self.layers):
-            print(f"Okay bro{i}" , file=sys.stderr)
             d[f"W{i}"] = layer.Wi.copy()
             d[f"b{i}"] = layer.bi.copy()
         return d
@@ -319,6 +337,7 @@ class NeuralNetwork:
     def set_weights(self, weight_dict):
 
         for i, layer in enumerate(self.layers):
+            print(f"Okay bro{i}" , file=sys.stderr)
             w_key = f"W{i}"
             b_key = f"b{i}"
             if w_key in weight_dict:
