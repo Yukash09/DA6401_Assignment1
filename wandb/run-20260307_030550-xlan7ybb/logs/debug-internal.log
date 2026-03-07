@@ -1,0 +1,12 @@
+{"time":"2026-03-07T03:05:50.283387315+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-03-07T03:05:50.781571346+05:30","level":"INFO","msg":"stream: created new stream","id":"xlan7ybb"}
+{"time":"2026-03-07T03:05:50.781891898+05:30","level":"INFO","msg":"handler: started","stream_id":"xlan7ybb"}
+{"time":"2026-03-07T03:05:50.782315039+05:30","level":"INFO","msg":"stream: started","id":"xlan7ybb"}
+{"time":"2026-03-07T03:05:50.782324316+05:30","level":"INFO","msg":"sender: started","stream_id":"xlan7ybb"}
+{"time":"2026-03-07T03:05:50.782327953+05:30","level":"INFO","msg":"writer: started","stream_id":"xlan7ybb"}
+{"time":"2026-03-07T03:07:49.668058817+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-03-07T03:07:50.133768158+05:30","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-03-07T03:07:50.141265872+05:30","level":"INFO","msg":"stream: closing","id":"xlan7ybb"}
+{"time":"2026-03-07T03:07:50.141372729+05:30","level":"INFO","msg":"handler: closed","stream_id":"xlan7ybb"}
+{"time":"2026-03-07T03:07:50.14170378+05:30","level":"INFO","msg":"sender: closed","stream_id":"xlan7ybb"}
+{"time":"2026-03-07T03:07:50.141801671+05:30","level":"INFO","msg":"stream: closed","id":"xlan7ybb"}

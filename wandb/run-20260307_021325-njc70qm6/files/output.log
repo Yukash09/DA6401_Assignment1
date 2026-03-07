@@ -1,0 +1,11 @@
+Image size 10 5
+Image size 10 5
+Training set size:48000
+Validation set size:12000
+Epoch number: 0
+Total_loss per epoch: 1.7127688782557309
+Total_accuracy: 0.4663333333333333
+Validation Loss: 1.1660015014261207
+Validation accuracy: 0.6845
+Sweep complete:  1
+Model saved successfully to ./models/sweep1.npz

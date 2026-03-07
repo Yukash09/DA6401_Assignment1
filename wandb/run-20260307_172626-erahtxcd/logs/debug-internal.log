@@ -1,0 +1,12 @@
+{"time":"2026-03-07T17:26:26.824704926+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-03-07T17:26:27.37473162+05:30","level":"INFO","msg":"stream: created new stream","id":"erahtxcd"}
+{"time":"2026-03-07T17:26:27.375157707+05:30","level":"INFO","msg":"handler: started","stream_id":"erahtxcd"}
+{"time":"2026-03-07T17:26:27.375943709+05:30","level":"INFO","msg":"stream: started","id":"erahtxcd"}
+{"time":"2026-03-07T17:26:27.375967463+05:30","level":"INFO","msg":"writer: started","stream_id":"erahtxcd"}
+{"time":"2026-03-07T17:26:27.375997459+05:30","level":"INFO","msg":"sender: started","stream_id":"erahtxcd"}
+{"time":"2026-03-07T17:26:58.522139999+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-03-07T17:26:58.96841311+05:30","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-03-07T17:26:58.975276369+05:30","level":"INFO","msg":"stream: closing","id":"erahtxcd"}
+{"time":"2026-03-07T17:26:58.975408523+05:30","level":"INFO","msg":"handler: closed","stream_id":"erahtxcd"}
+{"time":"2026-03-07T17:26:58.975831073+05:30","level":"INFO","msg":"sender: closed","stream_id":"erahtxcd"}
+{"time":"2026-03-07T17:26:58.975901654+05:30","level":"INFO","msg":"stream: closed","id":"erahtxcd"}

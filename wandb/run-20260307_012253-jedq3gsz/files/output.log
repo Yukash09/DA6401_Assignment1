@@ -1,0 +1,29 @@
+Training set size:48000
+Validation set size:12000
+Epoch number: 0
+Total_loss per epoch: 1.6841727490779899
+Total_accuracy: 0.473375
+Validation Loss: 1.1337333200980626
+Validation accuracy: 0.689
+Epoch number: 1
+Total_loss per epoch: 0.9157595685001473
+Total_accuracy: 0.7427708333333334
+Validation Loss: 0.7197338924166262
+Validation accuracy: 0.7995833333333333
+Epoch number: 2
+Total_loss per epoch: 0.6589056116475883
+Total_accuracy: 0.8097083333333334
+Validation Loss: 0.5657231710888875
+Validation accuracy: 0.8385833333333333
+Epoch number: 3
+Total_loss per epoch: 0.5461225663472165
+Total_accuracy: 0.8398125
+Validation Loss: 0.4885162196881876
+Validation accuracy: 0.861
+Epoch number: 4
+Total_loss per epoch: 0.48165287484618885
+Total_accuracy: 0.8574791666666667
+Validation Loss: 0.4403630668340141
+Validation accuracy: 0.8738333333333334
+Sweep complete:  1
+Model saved successfully to ./models/sweep1.npz

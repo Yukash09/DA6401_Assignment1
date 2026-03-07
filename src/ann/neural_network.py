@@ -9,6 +9,7 @@ import ann.activations
 import ann.objective_functions
 import ann.optimizers
 from utils import load_data
+import matplotlib.pyplot as plt
 import wandb
 import sys
 
@@ -45,7 +46,7 @@ class NeuralNetwork:
         self.layers : list[ann.Layer] = [] 
         self.act_fns = []
         # if cli_args.model_path is not None:
-        self.model_path = "./src/best_model.npy"
+        self.model_path = "./src/fashion_best_model1.npy"
 
         prev_layer = input_neurons 
         count = 0
@@ -188,6 +189,7 @@ class NeuralNetwork:
             np.random.shuffle(shuffle_indices)
             X_train , y_train = X_train[shuffle_indices] , y_train[shuffle_indices]
             global grad_w , grad_b
+            count = 0 
             for batch in range(total_batches):
                 start_index = batch * batch_size 
                 end_index = min((batch + 1) * batch_size , total_inputs)
@@ -214,6 +216,14 @@ class NeuralNetwork:
 
                 loss_epoch += loss * act_batch_size
                 accuracy_epoch += accuracy 
+                count += 1 
+                # wandb.log({
+                # "neuron_grad0": np.mean(grad_w[len(self.layers)-1][0][:]),
+                # "neuron_grad1": np.mean(grad_w[len(self.layers)-1][1][:]),
+                # "neuron_grad2": np.mean(grad_w[len(self.layers)-1][2][:]),
+                # "neuron_grad3": np.mean(grad_w[len(self.layers)-1][3][:]),
+                # "neuron_grad4": np.mean(grad_w[len(self.layers)-1][4][:]),
+                # "count": count})
 
             loss_epoch = loss_epoch / total_inputs
             total_accuracy = accuracy_epoch / total_inputs
@@ -229,27 +239,31 @@ class NeuralNetwork:
             #     "epoch": epoch,
             #     "train_loss": loss_epoch,
             #     "train_accuracy": total_accuracy,
-            #     "val_loss": validation_loss,
+            #     # "val_loss": validation_loss,
             #     "val_accuracy": validation_accuracy,
-            #     "val_avg_precision": avg_precision,
+            #     # "val_avg_precision": avg_precision,
             #     "val_avg_f1": avg_f1 ,
-            #     "val_avg_recall": avg_recall,
-            #     "confusion_matrix": wandb.plot.confusion_matrix(
-            #         probs=None,
-            #         y_true = y_true_conf,
-            #         preds = y_pred_conf,
-            #         class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"]
-            #     ),
+            #     # "val_avg_recall": avg_recall,
+            #     # "confusion_matrix": wandb.plot.confusion_matrix(
+            #     #     probs=None,
+            #     #     y_true = y_true_conf,
+            #     #     preds = y_pred_conf,
+            #     #     class_names = ["0" , "1" , "2" , "3" , "4" , "5" , "6" , "7" , "8" , "9"]
+            #     # ),
             #     "gradient_norms": np.linalg.norm(grad_w[len(self.layers) - 1]),
-            #     "dead_neuron": wandb.Histogram(self.layers[0].hi.flatten()),
-            #     "neuron_grad0": np.mean(grad_w[len(self.layers)-1][0][:]),
-            #     "neuron_grad1": grad_w[len(self.layers)-1][1 , :],
-            #     "neuron_grad2": grad_w[len(self.layers)-1][2 , :],
-            #     "neuron_grad3": grad_w[len(self.layers)-1][3 , :],
-            #     "neuron_grad4": grad_w[len(self.layers)-1][4 , :],
                 
             # }
+            # neurons = self.layers[0].hi.flatten()
+            # fig, ax = plt.subplots(figsize=(8, 5))
+            # bins=50 groups the values nicely. 
+            # ax.hist(neurons, bins=50, color='crimson', edgecolor='black')
+            # ax.set_title("Neurons")
+            # ax.set_xlabel("Activation Value")
+            # ax.set_ylabel("Frequency (Neuron Count)")
+            # plt.tight_layout()
             # wandb.log(log_dict)
+            # wandb.log({"dead neuron": wandb.Image(fig)})
+            # plt.close(fig)
             # v = (grad_w[len(self.layers)-1][0][:])
 
         
@@ -277,9 +291,9 @@ class NeuralNetwork:
         Evaluate the network on given data.
         """
         logits = self.forward(X) 
-        print(f"Logits:{len(logits)} , {len(logits[0])}" , logits)
+        # print(f"Logits:{len(logits)} , {len(logits[0])}" , logits)
         y_pred = self.output_activation.evaluate(logits)
-        print(f"ypred:{len(y_pred)} , {len(y_pred[0])}" , y_pred)
+        # print(f"ypred:{len(y_pred)} , {len(y_pred[0])}" , y_pred)
         loss = self.loss_fn.evaluate(y_pred , y)
 
         pred_labels = self.prediction(y_pred)
@@ -287,8 +301,8 @@ class NeuralNetwork:
         accuracy = np.mean(pred_labels == true_labels)
 
 
-        print("True label counts:", np.unique(true_labels, return_counts=True) , file=sys.stderr)
-        print("Predicted label counts:", np.unique(pred_labels, return_counts=True) , file=sys.stderr)
+        # print("True label counts:", np.unique(true_labels, return_counts=True) , file=sys.stderr)
+        # print("Predicted label counts:", np.unique(pred_labels, return_counts=True) , file=sys.stderr)
 
         precision = []
         recall = []
@@ -312,7 +326,7 @@ class NeuralNetwork:
         avg_precision = np.mean(precision)
         avg_recall = np.mean(recall)
         avg_f1 = np.mean(f1)
-        print("F1 score:" , avg_f1 , file=sys.stderr)
+        # print("F1 score:" , avg_f1 , file=sys.stderr)
 
         return loss , accuracy , precision , recall , f1 , avg_recall , avg_precision , avg_f1 , logits
     

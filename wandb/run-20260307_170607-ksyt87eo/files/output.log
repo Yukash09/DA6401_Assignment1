@@ -1,0 +1,18 @@
+Image size 10 5
+Image size 10 5
+Training set size:48000
+Validation set size:12000
+Epoch number: 0
+Total_loss per epoch: 3.427037150412054
+Total_accuracy: 0.101125
+Traceback (most recent call last):
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/agents/pyagent.py", line 296, in _run_job
+    self._function()
+    ~~~~~~~~~~~~~~^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/./src/train.py", line 133, in hyperparameter_sweep
+    model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/ann/neural_network.py", line 261, in train
+    wandb.log({"dead_neuron": wandb.plot.scatter(table)})
+                              ~~~~~~~~~~~~~~~~~~^^^^^^^
+TypeError: scatter() missing 2 required positional arguments: 'x' and 'y'

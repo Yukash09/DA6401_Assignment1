@@ -1,0 +1,56 @@
+Image size 10 5
+Image size 10 5
+Training set size:48000
+Validation set size:12000
+Epoch number: 0
+Total_loss per epoch: 0.24608132071995664
+Total_accuracy: 0.9243958333333333
+Validation Loss: 0.13440218958398054
+Validation accuracy: 0.9593333333333334
+Epoch number: 1
+Total_loss per epoch: 0.11671772892068966
+Total_accuracy: 0.9631666666666666
+Validation Loss: 0.11531307269632653
+Validation accuracy: 0.9641666666666666
+Epoch number: 2
+Total_loss per epoch: 0.09334545597821264
+Total_accuracy: 0.970625
+Validation Loss: 0.11032539687336612
+Validation accuracy: 0.9676666666666667
+Epoch number: 3
+Total_loss per epoch: 0.08012514318824114
+Total_accuracy: 0.9747916666666666
+Validation Loss: 0.09285215356541522
+Validation accuracy: 0.9731666666666666
+Epoch number: 4
+Total_loss per epoch: 0.07556348436166967
+Total_accuracy: 0.9761875
+Validation Loss: 0.09579786848478182
+Validation accuracy: 0.9724166666666667
+Epoch number: 5
+Total_loss per epoch: 0.06925616968942819
+Total_accuracy: 0.9785416666666666
+Validation Loss: 0.09469967544867457
+Validation accuracy: 0.9730833333333333
+Epoch number: 6
+Total_loss per epoch: 0.06685385690200567
+Total_accuracy: 0.9791666666666666
+Validation Loss: 0.11815945439331911
+Validation accuracy: 0.9649166666666666
+Epoch number: 7
+Total_loss per epoch: 0.06582503020132183
+Total_accuracy: 0.9784166666666667
+Validation Loss: 0.1101829045626357
+Validation accuracy: 0.9676666666666667
+Epoch number: 8
+Total_loss per epoch: 0.0614120162411092
+Total_accuracy: 0.9809375
+Validation Loss: 0.09250420821065616
+Validation accuracy: 0.9745833333333334
+Epoch number: 9
+Total_loss per epoch: 0.05858265205995116
+Total_accuracy: 0.9813333333333333
+Validation Loss: 0.08866597310869304
+Validation accuracy: 0.9748333333333333
+Sweep complete:  7
+Model saved successfully to ./models/sweep7.npz

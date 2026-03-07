@@ -1,0 +1,33 @@
+Image size 10 5
+Image size 10 5
+Training set size:48000
+Validation set size:12000
+Epoch number: 0
+Total_loss per epoch: 16.014335731202554
+Total_accuracy: 0.09991666666666667
+/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/ann/neural_network.py:257: UserWarning: Starting a Matplotlib GUI outside of the main thread will likely fail.
+  fig, ax = plt.subplots(figsize=(8, 5))
+Validation Loss: 19.964486714372487
+Validation accuracy: 0.09391666666666666
+Epoch number: 1
+Total_loss per epoch: 15.094554309587986
+Total_accuracy: 0.10252083333333334
+Validation Loss: 17.399769814811158
+Validation accuracy: 0.09866666666666667
+Epoch number: 2
+Total_loss per epoch: 14.811612938375982
+Total_accuracy: 0.10391666666666667
+Validation Loss: 15.497978314276384
+Validation accuracy: 0.09391666666666666
+Epoch number: 3
+Total_loss per epoch: 14.938496365075606
+Total_accuracy: 0.09975
+Validation Loss: 18.32199931612011
+Validation accuracy: 0.09866666666666667
+Epoch number: 4
+Total_loss per epoch: 14.966788651692385
+Total_accuracy: 0.10027083333333334
+Validation Loss: 14.774398659868734
+Validation accuracy: 0.098
+Sweep complete:  1
+Model saved successfully to ./models/sweep1.npz
