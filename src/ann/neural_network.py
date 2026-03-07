@@ -46,7 +46,7 @@ class NeuralNetwork:
         self.layers : list[ann.Layer] = [] 
         self.act_fns = []
         # if cli_args.model_path is not None:
-        self.model_path = "./src/fashion_best_model1.npy"
+        self.model_path = "./src/best_model.npy"
 
         prev_layer = input_neurons 
         count = 0
