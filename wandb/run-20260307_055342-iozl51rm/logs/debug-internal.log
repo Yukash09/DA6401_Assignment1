@@ -1,0 +1,12 @@
+{"time":"2026-03-07T05:53:43.147935932+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-03-07T05:53:43.779641143+05:30","level":"INFO","msg":"stream: created new stream","id":"iozl51rm"}
+{"time":"2026-03-07T05:53:43.779986731+05:30","level":"INFO","msg":"handler: started","stream_id":"iozl51rm"}
+{"time":"2026-03-07T05:53:43.780386779+05:30","level":"INFO","msg":"stream: started","id":"iozl51rm"}
+{"time":"2026-03-07T05:53:43.780418488+05:30","level":"INFO","msg":"sender: started","stream_id":"iozl51rm"}
+{"time":"2026-03-07T05:53:43.780414551+05:30","level":"INFO","msg":"writer: started","stream_id":"iozl51rm"}
+{"time":"2026-03-07T05:55:55.038640541+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-03-07T05:55:55.482115217+05:30","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-03-07T05:55:55.48807969+05:30","level":"INFO","msg":"stream: closing","id":"iozl51rm"}
+{"time":"2026-03-07T05:55:55.488226241+05:30","level":"INFO","msg":"handler: closed","stream_id":"iozl51rm"}
+{"time":"2026-03-07T05:55:55.488798037+05:30","level":"INFO","msg":"sender: closed","stream_id":"iozl51rm"}
+{"time":"2026-03-07T05:55:55.488922376+05:30","level":"INFO","msg":"stream: closed","id":"iozl51rm"}

@@ -1,0 +1,28 @@
+{
+  "os": "Linux-6.15.9-201.fc42.x86_64-x86_64-with-glibc2.41",
+  "python": "CPython 3.13.6",
+  "startedAt": "2026-03-06T12:01:10.680824Z",
+  "program": "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/./src/train.py",
+  "codePath": "src/train.py",
+  "codePathLocal": "src/train.py",
+  "git": {
+    "remote": "https://github.com/Yukash09/DA6401_Assignment1.git",
+    "commit": "8fcbb0b62b398958796300bc4c0514c783c4453b"
+  },
+  "email": "cs23b069@smail.iitm.ac.in",
+  "root": "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1",
+  "host": "fedora",
+  "executable": "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/bin/python",
+  "cpu_count": 4,
+  "cpu_count_logical": 8,
+  "disk": {
+    "/": {
+      "total": "268393512960",
+      "used": "123135197184"
+    }
+  },
+  "memory": {
+    "total": "15994277888"
+  },
+  "writerId": "5203qsnybpx7jp3o9v64onwpmh89xjb8"
+}

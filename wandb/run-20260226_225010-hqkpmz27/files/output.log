@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/usr/lib64/python3.13/threading.py", line 1542, in _shutdown
+    _thread_shutdown()
+KeyboardInterrupt:

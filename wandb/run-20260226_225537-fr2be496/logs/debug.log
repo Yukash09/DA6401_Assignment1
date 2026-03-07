@@ -1,0 +1,29 @@
+2026-02-26 22:55:37,469 INFO    Thread-17 (_run_job):56328 [wandb_init.py:setup_run_log_directory():717] Logging user logs to /mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/wandb/run-20260226_225537-fr2be496/logs/debug.log
+2026-02-26 22:55:37,469 INFO    Thread-17 (_run_job):56328 [wandb_init.py:setup_run_log_directory():718] Logging internal logs to /mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/wandb/run-20260226_225537-fr2be496/logs/debug-internal.log
+2026-02-26 22:55:37,470 INFO    Thread-17 (_run_job):56328 [wandb_init.py:init():844] calling init triggers
+2026-02-26 22:55:37,470 INFO    Thread-17 (_run_job):56328 [wandb_init.py:init():849] wandb.init called with sweep_config: {'activation': 'tanh', 'batch_size': 16, 'hidden_size': 16, 'learning_rate': 0.005, 'loss': 'cross_entropy', 'num_layers': 2, 'optimizer': 'sgd', 'weight_init': 'zeroes'}
+config: {'_wandb': {}}
+2026-02-26 22:55:43,043 INFO    Thread-17 (_run_job):56328 [wandb_run.py:_finish():2295] finishing run cs23b069-iit-madras-/DA6401_Assignment1/fr2be496
+2026-02-26 22:55:43,045 INFO    Thread-17 (_run_job):56328 [wandb_run.py:_atexit_cleanup():2494] got exitcode: 0
+2026-02-26 22:55:43,046 INFO    Thread-17 (_run_job):56328 [wandb_run.py:_restore():2476] restore
+2026-02-26 22:55:43,046 INFO    Thread-17 (_run_job):56328 [wandb_run.py:_restore():2482] restore done
+2026-02-26 22:55:56,293 INFO    Thread-17 (_run_job):56328 [wandb_run.py:_footer_sync_info():3871] logging synced files
+2026-02-26 22:56:00,564 ERROR   MainThread:56328 [pyagent.py:_run_jobs_from_queue():229] [no run ID] Run fr2be496 errored:
+Traceback (most recent call last):
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/agents/pyagent.py", line 296, in _run_job
+    self._function()
+    ~~~~~~~~~~~~~~^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/./src/train.py", line 122, in hyperparameter_sweep
+    model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/ann/neural_network.py", line 235, in train
+    "confusion_matrix": wandb.plot.confusion_matrix(probs=None , y_true = y_valid , preds = y_pred_conf , class_names = [0 , 1 , 2 , 3 , 4 , 5 , 6 ,7 , 8 , 9])
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/plot/confusion_matrix.py", line 145, in confusion_matrix
+    if len(set(preds)) > len(class_names):
+           ~~~^^^^^^^
+TypeError: unhashable type: 'numpy.ndarray'
+
+2026-02-26 22:56:00,574 ERROR   MainThread:56328 [pyagent.py:_run_jobs_from_queue():250] [no run ID] Detected 5 failed runs in a row at start, killing sweep.
+2026-02-26 22:56:00,582 INFO    wandb-AsyncioManager-main:56328 [service_client.py:_forward_responses():94] Reached EOF.
+2026-02-26 22:56:00,583 INFO    wandb-AsyncioManager-main:56328 [mailbox.py:close():154] Closing mailbox, abandoning 1 handles.

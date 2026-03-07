@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/agents/pyagent.py", line 296, in _run_job
+    self._function()
+    ~~~~~~~~~~~~~~^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/./src/train.py", line 101, in hyperparameter_sweep
+    args.model_path = f"./models/sweep{sweep_count}.npz"
+                                       ^^^^^^^^^^^
+UnboundLocalError: cannot access local variable 'sweep_count' where it is not associated with a value

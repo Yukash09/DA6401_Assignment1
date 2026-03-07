@@ -1,0 +1,7 @@
+{"time":"2026-02-26T22:50:10.626499312+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-02-26T22:50:12.98196407+05:30","level":"INFO","msg":"stream: created new stream","id":"hqkpmz27"}
+{"time":"2026-02-26T22:50:12.982448405+05:30","level":"INFO","msg":"handler: started","stream_id":"hqkpmz27"}
+{"time":"2026-02-26T22:50:12.983511841+05:30","level":"INFO","msg":"stream: started","id":"hqkpmz27"}
+{"time":"2026-02-26T22:50:12.983531608+05:30","level":"INFO","msg":"writer: started","stream_id":"hqkpmz27"}
+{"time":"2026-02-26T22:50:12.983536016+05:30","level":"INFO","msg":"sender: started","stream_id":"hqkpmz27"}
+{"time":"2026-02-26T22:50:17.061219499+05:30","level":"INFO","msg":"stream: closing","id":"hqkpmz27"}

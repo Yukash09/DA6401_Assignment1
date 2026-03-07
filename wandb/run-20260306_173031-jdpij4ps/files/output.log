@@ -1,0 +1,16 @@
+Training set size:48000
+Validation set size:12000
+Epoch number: 0
+Traceback (most recent call last):
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/agents/pyagent.py", line 296, in _run_job
+    self._function()
+    ~~~~~~~~~~~~~~^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/./src/train.py", line 124, in hyperparameter_sweep
+    model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/ann/neural_network.py", line 212, in train
+    grad_w , grad_b = self.backward(y_batch , y_pred)
+                      ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/src/ann/neural_network.py", line 124, in backward
+    error_signal = self.loss_fn.derivative(y_ground = y_true , y_pred = y_pred , batch_size = batch_size)  #(For cross entropy - its softmax included , and for mse its identity)
+TypeError: mse.derivative() got an unexpected keyword argument 'batch_size'

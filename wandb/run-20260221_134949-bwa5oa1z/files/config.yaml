@@ -1,0 +1,61 @@
+_wandb:
+    value:
+        cli_version: 0.24.2
+        e:
+            f3y2jo701wsbl6d2u0lqwqszvdqzmjbk:
+                args:
+                    - -d
+                    - mnist
+                    - -nhl
+                    - "3"
+                    - -sz
+                    - "48"
+                    - "32"
+                    - "32"
+                    - -a
+                    - sigmoid
+                    - sigmoid
+                    - sigmoid
+                codePath: src/inference.py
+                codePathLocal: src/inference.py
+                cpu_count: 4
+                cpu_count_logical: 8
+                disk:
+                    /:
+                        total: "268393512960"
+                        used: "118293733376"
+                email: cs23b069@smail.iitm.ac.in
+                executable: /mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/bin/python
+                git:
+                    commit: 7250bc9faaf6cd40669c5f9e882537ba06f61ec3
+                    remote: https://github.com/Yukash09/DA6401_Assignment1.git
+                host: fedora
+                memory:
+                    total: "15994281984"
+                os: Linux-6.15.9-201.fc42.x86_64-x86_64-with-glibc2.41
+                program: /mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/./src/inference.py
+                python: CPython 3.13.6
+                root: /mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1
+                startedAt: "2026-02-21T08:19:49.587825Z"
+                writerId: f3y2jo701wsbl6d2u0lqwqszvdqzmjbk
+        m: []
+        python_version: 3.13.6
+        t:
+            "1":
+                - 2
+                - 3
+                - 5
+                - 53
+            "2":
+                - 2
+                - 3
+                - 5
+                - 53
+            "3":
+                - 2
+                - 13
+                - 14
+            "4": 3.13.6
+            "5": 0.24.2
+            "12": 0.24.2
+            "13": linux-x86_64

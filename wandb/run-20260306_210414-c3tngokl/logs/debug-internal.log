@@ -1,0 +1,14 @@
+{"time":"2026-03-06T21:04:14.84008679+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-03-06T21:04:15.8260208+05:30","level":"INFO","msg":"stream: created new stream","id":"c3tngokl"}
+{"time":"2026-03-06T21:04:15.826449706+05:30","level":"INFO","msg":"handler: started","stream_id":"c3tngokl"}
+{"time":"2026-03-06T21:04:15.827096351+05:30","level":"INFO","msg":"stream: started","id":"c3tngokl"}
+{"time":"2026-03-06T21:04:15.827103553+05:30","level":"INFO","msg":"writer: started","stream_id":"c3tngokl"}
+{"time":"2026-03-06T21:04:15.827126644+05:30","level":"INFO","msg":"sender: started","stream_id":"c3tngokl"}
+{"time":"2026-03-06T21:08:53.451778084+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": context deadline exceeded"}
+{"time":"2026-03-06T21:09:18.823468193+05:30","level":"INFO","msg":"api: retrying HTTP error","status":502,"url":"https://api.wandb.ai/files/cs23b069-iit-madras-/DA6401_Assignment1/c3tngokl/file_stream","body":"\n<html><head>\n<meta http-equiv=\"content-type\" content=\"text/html;charset=utf-8\">\n<title>502 Server Error</title>\n</head>\n<body text=#000000 bgcolor=#ffffff>\n<h1>Error: Server Error</h1>\n<h2>The server encountered a temporary error and could not complete your request.<p>Please try again in 30 seconds.</h2>\n<h2></h2>\n</body></html>\n"}
+{"time":"2026-03-06T21:15:27.159206777+05:30","level":"INFO","msg":"fileTransfer: Close: file transfer manager closed"}
+{"time":"2026-03-06T21:15:27.75624169+05:30","level":"INFO","msg":"handler: operation stats","stats":{}}
+{"time":"2026-03-06T21:15:27.767105474+05:30","level":"INFO","msg":"stream: closing","id":"c3tngokl"}
+{"time":"2026-03-06T21:15:27.767748302+05:30","level":"INFO","msg":"handler: closed","stream_id":"c3tngokl"}
+{"time":"2026-03-06T21:15:27.768944371+05:30","level":"INFO","msg":"sender: closed","stream_id":"c3tngokl"}
+{"time":"2026-03-06T21:15:27.769190555+05:30","level":"INFO","msg":"stream: closed","id":"c3tngokl"}

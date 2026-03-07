@@ -1,0 +1,21 @@
+{"time":"2026-02-27T10:50:37.024182671+05:30","level":"INFO","msg":"stream: starting","core version":"0.24.2"}
+{"time":"2026-02-27T10:50:37.480497456+05:30","level":"INFO","msg":"stream: created new stream","id":"zjvmkemo"}
+{"time":"2026-02-27T10:50:37.480927138+05:30","level":"INFO","msg":"handler: started","stream_id":"zjvmkemo"}
+{"time":"2026-02-27T10:50:37.481481852+05:30","level":"INFO","msg":"stream: started","id":"zjvmkemo"}
+{"time":"2026-02-27T10:50:37.481506427+05:30","level":"INFO","msg":"writer: started","stream_id":"zjvmkemo"}
+{"time":"2026-02-27T10:50:37.481506587+05:30","level":"INFO","msg":"sender: started","stream_id":"zjvmkemo"}
+{"time":"2026-02-27T10:58:32.582568845+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T10:58:46.614656197+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T10:58:51.622144466+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T10:59:04.630916286+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T10:59:18.977693245+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T10:59:23.842430822+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T10:59:39.080440912+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": context deadline exceeded"}
+{"time":"2026-02-27T10:59:53.594437136+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": context deadline exceeded"}
+{"time":"2026-02-27T10:59:58.58579482+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T11:00:18.206831989+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T11:00:31.654770573+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": context deadline exceeded"}
+{"time":"2026-02-27T11:00:36.954876647+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T11:01:04.519666038+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/graphql\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
+{"time":"2026-02-27T11:01:05.175724521+05:30","level":"INFO","msg":"stream: closing","id":"zjvmkemo"}
+{"time":"2026-02-27T11:01:08.85502578+05:30","level":"INFO","msg":"api: retrying error","error":"Post \"https://api.wandb.ai/files/cs23b069-iit-madras-/DA6401_Assignment1/zjvmkemo/file_stream\": net/http: request canceled (Client.Timeout exceeded while awaiting headers)"}
