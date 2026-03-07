@@ -157,7 +157,7 @@ def main():
     model = NeuralNetwork(args) 
     model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size)    
     print("Training complete!")
-    model.save()
+    # model.save()
 
 
 if __name__ == '__main__':
