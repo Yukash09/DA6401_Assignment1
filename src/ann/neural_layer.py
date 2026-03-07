@@ -59,6 +59,6 @@ class Layer:
         return self.hi
         
     def backward(self , grad_ai , batch_size):
-        self.grad_Wi = np.dot(np.transpose(self.h_prev) , grad_ai) #/batch_size
-        self.grad_bi = np.sum(grad_ai , axis=0 , keepdims=True)#/batch_size
+        self.grad_Wi = np.dot(np.transpose(self.h_prev) , grad_ai)/batch_size
+        self.grad_bi = np.sum(grad_ai , axis=0 , keepdims=True)/batch_size
         return self.grad_Wi , self.grad_bi
