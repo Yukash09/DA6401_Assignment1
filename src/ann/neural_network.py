@@ -146,8 +146,8 @@ class NeuralNetwork:
         self.grad_w.reverse()
         self.grad_b.reverse()
 
-        print("grad_w\n" , (self.grad_w) , file=sys.stderr)
-        print("grad_b\n" , (self.grad_b) , file=sys.stderr)
+        # print("grad_w\n" , (self.grad_w) , file=sys.stderr)
+        # print("grad_b\n" , (self.grad_b) , file=sys.stderr)
 
         return (self.grad_w) , (self.grad_b)
     
