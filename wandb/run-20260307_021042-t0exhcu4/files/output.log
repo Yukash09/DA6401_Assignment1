@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/DA6401_Assignment1/lib64/python3.13/site-packages/wandb/agents/pyagent.py", line 296, in _run_job
-    self._function()
-    ~~~~~~~~~~~~~~^^
-  File "/mnt/B6B2C71BB2C6DECD/IITM/Courses/6_DA6401_DL/Assignments/DA6401_Assignment1/./src/train.py", line 125, in hyperparameter_sweep
-    if y_train[i] == count:
-       ^^^^^^^^^^^^^^^^^^^
-ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
