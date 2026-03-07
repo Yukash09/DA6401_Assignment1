@@ -46,7 +46,7 @@ class NeuralNetwork:
         self.layers : list[ann.Layer] = [] 
         self.act_fns = []
         # if cli_args.model_path is not None:
-        self.model_path = "./src/best_model.npy"
+        self.model_path = "./src/fashion_model.npy"
 
         prev_layer = input_neurons 
         count = 0
@@ -146,8 +146,8 @@ class NeuralNetwork:
         self.grad_w.reverse()
         self.grad_b.reverse()
 
-        # print("grad_w\n" , (self.grad_w))
-        # print("grad_b\n" , (self.grad_b))
+        print("grad_w\n" , (self.grad_w) , file=sys.stderr)
+        print("grad_b\n" , (self.grad_b) , file=sys.stderr)
 
         return (self.grad_w) , (self.grad_b)
     
