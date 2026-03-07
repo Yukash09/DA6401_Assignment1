@@ -77,7 +77,8 @@ class NeuralNetwork:
             Output logits
         """
 
-        h_prev = (np.transpose(X)) 
+        # h_prev = (np.transpose(X)) 
+        h_prev = X 
         count = 0 
         # print("Input layer: sizes:" , np.shape(h_prev) , file = sys.stderr)
 
@@ -101,7 +102,7 @@ class NeuralNetwork:
             # print("Layer" , count)
             # print(hprev)
 
-        logits = np.transpose(self.layers[count].pre_activation(h_prev))
+        logits = (self.layers[count].pre_activation(h_prev))
         #  output = self.layer[count].forward(hprev , False)
         #  print(np.sum(hprev , axis=1 , keepdims=True))
         # print("Only Forward?" , logits , file=sys.stderr)
@@ -125,7 +126,8 @@ class NeuralNetwork:
         error_signal = self.loss_fn.derivative(y_ground = y_true , y_pred = y_pred , batch_size = batch_size)  #(For cross entropy - its softmax included , and for mse its identity)
 
         # last_layer = self.layers[-1]
-        grad_ai = np.transpose(error_signal)
+        # grad_ai = np.transpose(error_signal)
+        grad_ai = error_signal
         self.grad_w : list[np.ndarray[np.ndarray[np.float32]]] = []
         self.grad_b = []
 
@@ -134,7 +136,7 @@ class NeuralNetwork:
             grad_Wi , grad_bi = self.layers[count].backward(grad_ai , batch_size) 
             self.grad_w.append(grad_Wi)
             self.grad_b.append(grad_bi)
-            grad_hi = np.dot(np.transpose(self.layers[count]._Wi) , grad_ai)
+            grad_hi = np.dot(grad_ai , np.transpose(self.layers[count].Wi))
             grad_ai = grad_hi * self.act_fns[count-1].derivative(self.layers[count-1].hi)
             count -= 1 
 
@@ -158,7 +160,7 @@ class NeuralNetwork:
 
         count = len(self.layers) - 1 
         for layer in self.layers:
-            self.optimizer.update_params(layer._Wi , layer._bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
+            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
             count -= 1
     
     def train(self, X_train, y_train, epochs, batch_size):
@@ -337,8 +339,8 @@ class NeuralNetwork:
     def save(self):
         wb = {}
         for i , layer in enumerate(self.layers):
-            wb[f'W{i}'] = layer._Wi 
-            wb[f'b{i}'] = layer._bi
+            wb[f'W{i}'] = layer.Wi 
+            wb[f'b{i}'] = layer.bi
 
         np.save(self.model_path , wb)
         print(f"Model saved successfully to {self.model_path}")
@@ -349,9 +351,9 @@ class NeuralNetwork:
             model_data = model_data.item()
         for i , layer in enumerate(self.layers):
             if f'W{i}' in model_data and f'b{i}' in model_data:
-                layer._Wi =model_data[f'W{i}']
+                layer.Wi =model_data[f'W{i}']
                 # print("LayerWs", layer.Wi , file=sys.stderr)
-                layer._bi = model_data[f'b{i}']
+                layer.bi = model_data[f'b{i}']
                 # print("Layerbs" , layer.bi , file=sys.stderr)
             else:
                 raise KeyError(f"Missing weights and biases for layer {i}")
@@ -362,8 +364,8 @@ class NeuralNetwork:
         d = {}        # self.grad_w.reverse()
         # self.grad_b.reverse()
         for i, layer in enumerate(self.layers):
-            d[f"W{i}"] = np.transpose(layer._Wi).copy()
-            d[f"b{i}"] = np.transpose(layer._bi).copy()
+            d[f"W{i}"] = (layer.Wi)
+            d[f"b{i}"] = (layer.bi)
         return d
 
     def set_weights(self, weight_dict):
@@ -373,8 +375,8 @@ class NeuralNetwork:
             w_key = f"W{i}"
             b_key = f"b{i}"
             if w_key in weight_dict:
-                layer._Wi = weight_dict[w_key].copy()
+                layer.Wi = weight_dict[w_key].copy()
                 # print("LayerW", layer.Wi , file=sys.stderr)
             if b_key in weight_dict:
-                layer._bi = weight_dict[b_key].copy()
+                layer.bi = weight_dict[b_key].copy()
                 # print("Layerb" , layer.bi , file=sys.stderr)
