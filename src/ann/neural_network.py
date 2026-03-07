@@ -337,27 +337,28 @@ class NeuralNetwork:
         return np.argmax(y_pred , axis = 1)
     
     def save(self):
-        wb = {}
-        for i , layer in enumerate(self.layers):
-            wb[f'W{i}'] = layer.Wi 
-            wb[f'b{i}'] = layer.bi
-
+        # wb = {}
+        # for i , layer in enumerate(self.layers):
+        #     wb[f'W{i}'] = layer.Wi 
+        #     wb[f'b{i}'] = layer.bi
+        wb = self.get_weights()
         np.save(self.model_path , wb)
         print(f"Model saved successfully to {self.model_path}")
 
     def load(self , model_data):
-        _count = 0 
-        if isinstance(model_data , np.ndarray) and model_data.shape == ():
-            model_data = model_data.item()
-        for i , layer in enumerate(self.layers):
-            if f'W{i}' in model_data and f'b{i}' in model_data:
-                layer.Wi =model_data[f'W{i}']
-                # print("LayerWs", layer.Wi , file=sys.stderr)
-                layer.bi = model_data[f'b{i}']
-                # print("Layerbs" , layer.bi , file=sys.stderr)
-            else:
-                raise KeyError(f"Missing weights and biases for layer {i}")
-
+        # _count = 0 
+        # if isinstance(model_data , np.ndarray) and model_data.shape == ():
+        #     model_data = model_data.item()
+        # for i , layer in enumerate(self.layers):
+        #     if f'W{i}' in model_data and f'b{i}' in model_data:
+        #         layer.Wi =model_data[f'W{i}']
+        #         # print("LayerWs", layer.Wi , file=sys.stderr)
+        #         layer.bi = model_data[f'b{i}']
+        #         # print("Layerbs" , layer.bi , file=sys.stderr)
+        #     else:
+        #         raise KeyError(f"Missing weights and biases for layer {i}")
+        wb = model_data.item()
+        self.set_weights(wb)
         print("Model parameters loaded successfully")
 
     def get_weights(self):
