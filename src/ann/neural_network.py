@@ -143,8 +143,8 @@ class NeuralNetwork:
         grad_W0 , grad_b0 = self.layers[0].backward(grad_ai , batch_size)
         self.grad_w.append(grad_W0)
         self.grad_b.append(grad_b0)
-        # self.grad_w.reverse()
-        # self.grad_b.reverse()
+        self.grad_w.reverse()
+        self.grad_b.reverse()
 
         # print("grad_w\n" , (self.grad_w))
         # print("grad_b\n" , (self.grad_b))
@@ -158,10 +158,12 @@ class NeuralNetwork:
         clipped_grad_w = [np.clip(dWi , -0.5 , 0.5) for dWi in grad_w]
         clipped_grad_b = [np.clip(dbi , -0.5 , 0.5) for dbi in grad_b]
 
-        count = len(self.layers) - 1 
+        # count = len(self.layers) - 1 
+        count = 0 
         for layer in self.layers:
             self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
-            count -= 1
+            count = 0
+            # count -= 1
     
     def train(self, X_train, y_train, epochs, batch_size):
         """
