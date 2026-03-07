@@ -25,12 +25,12 @@ class NeuralNetwork:
         Args:
             cli_args: Command-line arguments for configuring the network
         """
+
         (X_train , y_train) , (X_test , y_test) = load_data(cli_args.dataset) 
         input_neurons = len(X_train[0]) 
         output_neurons = len(y_train[0])
         
         self.loss_fn = ann.objective_functions.get_fn(cli_args.loss)
-
         if self.loss_fn.name == "mse":
             self.output_activation = ann.activations.get_fn("identity")
         else:
@@ -42,7 +42,6 @@ class NeuralNetwork:
         self.cli_fns = [cli_args.activation] * cli_args.num_layers
         self.lr = cli_args.learning_rate 
         self.optimizer = ann.optimizers.get_optimizer(cli_args.optimizer , self.lr  , self.num_layers + 1)
-
         self.layers : list[ann.Layer] = [] 
         self.act_fns = []
         # if cli_args.model_path is not None:
@@ -81,7 +80,6 @@ class NeuralNetwork:
         h_prev = X 
         count = 0 
         # print("Input layer: sizes:" , np.shape(h_prev) , file = sys.stderr)
-
         # print(h_prev)
 
         for hidden_layer in self.layers:
@@ -97,8 +95,7 @@ class NeuralNetwork:
             h_prev = hi 
             # print(ai , hi)
             count += 1 
-            # print(f"Not erroring at {count}" , file=sys.stderr)
-        
+            # print(f"Not erroring at {count}" , file=sys.stderr)        
             # print("Layer" , count)
             # print(hprev)
 
@@ -123,7 +120,7 @@ class NeuralNetwork:
         batch_size = len(y_true)
         # loss_derivative = self.loss_fn.derivative(y_pred , y_true) 
         # error_signal = self.output_activation.derivative(y_pred , loss_derivative)
-        error_signal = self.loss_fn.derivative(y_ground = y_true , y_pred = y_pred , batch_size = batch_size)  #(For cross entropy - its softmax included , and for mse its identity)
+        error_signal = self.loss_fn.derivative(y_ground = y_true , y_pred = y_pred , batch_size = batch_size)  # (For cross entropy - its softmax included , and for mse its identity)
 
         # last_layer = self.layers[-1]
         # grad_ai = np.transpose(error_signal)
@@ -151,7 +148,7 @@ class NeuralNetwork:
 
         return (self.grad_w) , (self.grad_b)
     
-    def update_weights(self , grad_w , grad_b):
+    def update_weights(self , grad_w , grad_b , batch_size):
         """
         Update weights using the optimizer.
         """
@@ -161,7 +158,7 @@ class NeuralNetwork:
         # count = len(self.layers) - 1 
         count = 0 
         for layer in self.layers:
-            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count] , clipped_grad_b[count] , count , self.w_decay) 
+            self.optimizer.update_params(layer.Wi , layer.bi , clipped_grad_w[count]/batch_size , clipped_grad_b[count]/batch_size , count , self.w_decay) 
             count += 1
             # count -= 1
     
@@ -179,8 +176,8 @@ class NeuralNetwork:
         X_train = X_total[int(0.2 * X_total.shape[0]):]
         y_train = y_total[int(0.2 * y_total.shape[0]):] 
 
-        print(f"Training set size:{len(X_train)}")
-        print(f"Validation set size:{len(X_valid)}")
+        # print(f"Training set size:{len(X_train)}")
+        # print(f"Validation set size:{len(X_valid)}")
 
         total_inputs =  X_train.shape[0]
         total_batches = int(np.ceil(total_inputs / batch_size))
@@ -216,7 +213,7 @@ class NeuralNetwork:
                 # print(f"Batch correct predictions: {accuracy}")
 
                 grad_w , grad_b = self.backward(y_batch , y_pred)
-                self.update_weights(grad_w , grad_b)
+                self.update_weights(grad_w , grad_b , act_batch_size)
 
                 loss_epoch += loss * act_batch_size
                 accuracy_epoch += accuracy 
@@ -236,9 +233,10 @@ class NeuralNetwork:
             print(f"Total_accuracy: {total_accuracy}")
 
             validation_loss , validation_accuracy , precision , recall , f1 , avg_recall , avg_precision , avg_f1 , logits = self.evaluate(X_valid , y_valid) 
-            y_true_conf = np.argmax(y_valid , axis=1).flatten().tolist()
-            y_pred_conf = self.prediction((self.output_activation.evaluate(logits))).flatten().tolist()
 
+            # wandb configs
+            # y_true_conf = np.argmax(y_valid , axis=1).flatten().tolist()
+            # y_pred_conf = self.prediction((self.output_activation.evaluate(logits))).flatten().tolist()
             # log_dict = {
             #     "epoch": epoch,
             #     "train_loss": loss_epoch,
@@ -364,7 +362,8 @@ class NeuralNetwork:
         print("Model parameters loaded successfully")
 
     def get_weights(self):
-        d = {}        # self.grad_w.reverse()
+        d = {}        
+        # self.grad_w.reverse()
         # self.grad_b.reverse()
         for i, layer in enumerate(self.layers):
             d[f"W{i}"] = (layer.Wi)
@@ -372,7 +371,6 @@ class NeuralNetwork:
         return d
 
     def set_weights(self, weight_dict):
-
         for i, layer in enumerate(self.layers):
             # print(f"Okay bro{i}" , file=sys.stderr)
             w_key = f"W{i}"

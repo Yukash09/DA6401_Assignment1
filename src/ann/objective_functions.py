@@ -28,6 +28,7 @@ class cross_entropy:
     name = "cross_entropy"
     def evaluate(self , y_pred , y_ground):
         epsilon = 1e-14
+        # getting NaN if we don't clip 
         y_pred_clipped = np.clip(y_pred , epsilon , 1 - epsilon)
         cross_entropy_total = -np.sum(y_ground * np.log(y_pred_clipped) , axis=1)
         result = np.mean(cross_entropy_total)

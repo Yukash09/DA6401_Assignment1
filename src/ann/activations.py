@@ -16,7 +16,7 @@ def get_fn(fn_name):
     elif fn_name == "identity":
         return identity()
     else:
-        raise ValueError("Unknown Activation function provided") #by default it should go to sigmoid, but idk how it works, need to fix
+        raise ValueError("Unknown Activation function provided") # by default it should go to sigmoid, but idk how it works, need to fix
 
 class ReLu:
     name = "relu"

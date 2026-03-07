@@ -72,29 +72,30 @@ def parse_args_error(args):
 
 
 wb_config = {
-    'method': 'grid' , 
+    'method': 'grid' , # 'bayes' , 
     'metric': {'name': 'val_avg_f1' , 'goal': 'maximize'} , 
     'parameters': {
-        # 'epochs': {'values': [5 , 10 , 15 , 25 , 30 , 40]},
-        'epochs': {'values': [5]},
-        # 'learning_rate': {'values': [0.001 , 0.005 , 0.01 , 0.05 , 0.1 , 0.5]} , 
-        'learning_rate': {'values': [0.1]} ,
-        # 'optimizer': {'values': ['sgd' , 'momentum' , 'nag' , 'rmsprop']},
-        'optimizer': {'values': [ 'rmsprop']},
-        # 'batch_size': {'values': [8 , 16 , 32 , 64 , 128 , 256]},
-        'batch_size': {'values': [128]},
-        # 'weight_init': {'values': ['random' , 'xavier' , 'zeroes']}, 
-        'weight_init': {'values': ['xavier']},
-        # 'activation': {'values': ['sigmoid' , 'tanh' , 'relu']},
-        'activation': {'values': ['tanh']},
-        # 'hidden_size': {'values': [16 , 32 , 48 , 64 , 128]},
-        'hidden_size': {'values': [128]},
-        # 'num_layers': {'values': [2 , 3 , 4 , 5 , 6]},
-        'num_layers':{'values':[3]} ,
-        # 'loss': {'values': ['cross_entropy' , 'mse']}
-        'loss': {'values': ['cross_entropy']}
+        'epochs': {'values': [5 , 10 , 15 , 25 , 30 , 40]},
+        # 'epochs': {'values': [5]},
+        'learning_rate': {'values': [0.001 , 0.005 , 0.01 , 0.05 , 0.1 , 0.5]} , 
+        # 'learning_rate': {'values': [0.1]} ,
+        'optimizer': {'values': ['sgd' , 'momentum' , 'nag' , 'rmsprop']},
+        # 'optimizer': {'values': [ 'rmsprop']},
+        'batch_size': {'values': [8 , 16 , 32 , 64 , 128 , 256]},
+        # 'batch_size': {'values': [128]},
+        'weight_init': {'values': ['random' , 'xavier' , 'zeroes']}, 
+        # 'weight_init': {'values': ['xavier']},
+        'activation': {'values': ['sigmoid' , 'tanh' , 'relu']},
+        # 'activation': {'values': ['tanh']},
+        'hidden_size': {'values': [16 , 32 , 48 , 64 , 128]},
+        # 'hidden_size': {'values': [128]},
+        'num_layers': {'values': [2 , 3 , 4 , 5 , 6]},
+        # 'num_layers':{'values':[3]} ,
+        'loss': {'values': ['cross_entropy' , 'mse']}
+        # 'loss': {'values': ['cross_entropy']}
     }
 }
+
 sweep_count = 0 
 def hyperparameter_sweep():
     global sweep_count
@@ -114,20 +115,6 @@ def hyperparameter_sweep():
     args.activation = config.activation
 
     (X_train , y_train) , (X_test , y_test) = load_data(args.dataset) 
-
-    # X_train = np.array([[1 , 2 , 3] , [1 , 4 , 4] , [1 , 0 , 0] , [1 , 1, 2]])
-    # y_train = np.array([[0 , 0 , 1] , 
-    #            [0 , 1 , 0] , 
-    #            [1 , 0 , 0] , 
-    #            [0 , 1 , 0]])    
-
-    # print(X_train[0]) 
-    # print(y_train)
-    # print(X_test[0])
-    # print(y_test)
-
-    # input_neurons = len(X_train[0]) 
-    # output_neurons = len(y_train[0])
     
     model = NeuralNetwork(args) 
     model.train(X_train , y_train , epochs=args.epochs , batch_size=args.batch_size) 
@@ -160,7 +147,6 @@ def main():
     #            [0 , 1 , 0] , 
     #            [1 , 0 , 0] , 
     #            [0 , 1 , 0]])    
-
     # print(X_train[0]) 
     # print(y_train)
     # print(X_test[0])
@@ -175,6 +161,7 @@ def main():
 
 
 if __name__ == '__main__':
+    # For wandb sweep
     # sweep_id = wandb.sweep(wb_config , project="DA6401_Assignment1")
     # wandb.agent(sweep_id , hyperparameter_sweep , count=1)
     main()

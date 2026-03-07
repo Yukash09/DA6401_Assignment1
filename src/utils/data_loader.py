@@ -15,6 +15,7 @@ def load_data(data_type):
     elif data_type == "fashion_mnist":
         (X_train , y_train) , (X_test , y_test) = fashion_mnist.load_data()
 
+    # For Qn 2.1 Image Logging
     # datarun1 = wandb.init(project="DA6401_Assignment1" , name="Dataset" , id="bwa5oa1z")
     # seen = [0 for i in range(10)]
     # images = []
@@ -43,10 +44,6 @@ def load_data(data_type):
 
     X_train = X_train.reshape(-1 , 28*28) / 255.0  # We need to normalize as a preprocessing 
     X_test = X_test.reshape(-1 , 28*28) / 255.0 
-
-    # encoder = OneHotEncoder()
-    # y_test = encoder.fit_transform(y_test)
-    # y_train = encoder.fit_transform(y_train)
 
     # One hot encoding using identity matrix
     y_test = np.eye(10)[y_test]
