@@ -45,7 +45,7 @@ class NeuralNetwork:
         self.layers : list[ann.Layer] = [] 
         self.act_fns = []
         # if cli_args.model_path is not None:
-        self.model_path = "./src/fashion_model.npy"
+        self.model_path = "./src/best_model.npy"
 
         prev_layer = input_neurons 
         count = 0
@@ -183,7 +183,7 @@ class NeuralNetwork:
         total_batches = int(np.ceil(total_inputs / batch_size))
 
         for epoch in range(epochs):
-            print(f"Epoch number: {epoch}")
+            # print(f"Epoch number: {epoch}")
             loss_epoch = 0.0 
             accuracy_epoch = 0 
             shuffle_indices = np.arange(total_inputs)
@@ -285,8 +285,8 @@ class NeuralNetwork:
             # })
 
 
-            print(f"Validation Loss: {validation_loss}")
-            print(f"Validation accuracy: {validation_accuracy}")
+            # print(f"Validation Loss: {validation_loss}")
+            # print(f"Validation accuracy: {validation_accuracy}")
 
     def evaluate(self, X, y):
         """
@@ -363,8 +363,6 @@ class NeuralNetwork:
 
     def get_weights(self):
         d = {}        
-        # self.grad_w.reverse()
-        # self.grad_b.reverse()
         for i, layer in enumerate(self.layers):
             d[f"W{i}"] = (layer.Wi)
             d[f"b{i}"] = (layer.bi)
